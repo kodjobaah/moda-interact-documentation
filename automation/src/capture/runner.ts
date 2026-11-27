@@ -51,9 +51,8 @@ export async function runAction(
 ): Promise<void> {
   const baseLocator = locatorFor(page, frame, action.locator);
   const locator = action.first ? baseLocator.first() : baseLocator;
-  const timeoutOptions: { timeout?: number } = action.timeoutMs === undefined
-    ? {}
-    : { timeout: action.timeoutMs };
+  const timeoutOptions: { timeout?: number } =
+    action.timeoutMs === undefined ? {} : { timeout: action.timeoutMs };
   switch (action.type) {
     case "click":
       await locator.click(timeoutOptions);
@@ -80,7 +79,8 @@ function normalizedPathname(url: URL): string {
 
 function matchesExpectedAdminLocation(current: URL, expected: URL): boolean {
   if (current.origin !== expected.origin) return false;
-  if (normalizedPathname(current) !== normalizedPathname(expected)) return false;
+  if (normalizedPathname(current) !== normalizedPathname(expected))
+    return false;
 
   // The target route may depend on query-string state (for example
   // /billing?view=overview). Require every query value from the configured
@@ -93,7 +93,8 @@ function matchesExpectedAdminLocation(current: URL, expected: URL): boolean {
 
 function isAdminLoginLocation(current: URL, expectedOrigin: string): boolean {
   return (
-    current.origin === expectedOrigin && normalizedPathname(current) === "/login"
+    current.origin === expectedOrigin &&
+    normalizedPathname(current) === "/login"
   );
 }
 
@@ -229,7 +230,8 @@ async function prepareTarget(
       await runAction(page, frame, action);
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
-      const description = action.description ?? `${action.type} ${action.locator}`;
+      const description =
+        action.description ?? `${action.type} ${action.locator}`;
       throw new Error(
         `Capture target '${target.screenshotId}' could not ${description}. ` +
           `The documentation environment may be missing the required seeded/read-only state. ` +
@@ -313,8 +315,8 @@ export async function captureScreenshot(
   const browser = await chromium.launch({
     headless: request.headed ? false : envHeadless, // Must be false for interactive state saving
     args: [
-          '--disable-blink-features=AutomationControlled', // 🛡️ CRITICAL: Removes the "navigator.webdriver" flag completely
-    '--disable-features=WebAuthentication,WebAuthenticationCustomUI',
+      "--disable-blink-features=AutomationControlled", // 🛡️ CRITICAL: Removes the "navigator.webdriver" flag completely
+      "--disable-features=WebAuthentication,WebAuthenticationCustomUI",
     ],
   });
 

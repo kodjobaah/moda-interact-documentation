@@ -1,23 +1,18 @@
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import { execFile } from 'node:child_process';
-import { performance } from 'node:perf_hooks';
-import { promisify } from 'node:util';
-import {
-  chromium,
-  type Frame,
-  type Locator,
-  type Page,
-} from 'playwright';
+import fs from "node:fs/promises";
+import path from "node:path";
+import { execFile } from "node:child_process";
+import { performance } from "node:perf_hooks";
+import { promisify } from "node:util";
+import { chromium, type Frame, type Locator, type Page } from "playwright";
 import {
   MERCHANT_VIDEO_SCENES,
   findMerchantVideoScene,
   type MerchantVideoDemoAction,
   type MerchantVideoScene,
   type MerchantVideoStep,
-} from '../../config/merchant-video-scenes.js';
-import type { DocumentationLocale } from '../locales.js';
-import { ARTIFACTS_DIR, resolveRepositoryPath } from '../paths.js';
+} from "../../config/merchant-video-scenes.js";
+import type { DocumentationLocale } from "../locales.js";
+import { ARTIFACTS_DIR, resolveRepositoryPath } from "../paths.js";
 import {
   VIDEO_CAPTURE_CSS_HEIGHT,
   VIDEO_CAPTURE_CSS_WIDTH,
@@ -29,7 +24,7 @@ import {
   VIDEO_OUTPUT_WIDTH,
   assertVideoQualityProfile,
   videoQualityReport,
-} from './video-quality.js';
+} from "./video-quality.js";
 
 export const VIDEO_WIDTH = VIDEO_OUTPUT_WIDTH;
 export const VIDEO_HEIGHT = VIDEO_OUTPUT_HEIGHT;
@@ -44,29 +39,24 @@ const VIDEO_TRIM_POSTROLL_MS = 250;
 const execFileAsync = promisify(execFile);
 
 export const MERCHANT_VIDEO_FIXTURE_REQUIREMENT =
-  'ACTIVE merchant experience: shop ACTIVE, onboarding complete, subscription ACTIVE or TRIALING';
+  "ACTIVE merchant experience: shop ACTIVE, onboarding complete, subscription ACTIVE or TRIALING";
 
 export const ACTIVE_MERCHANT_DEMO_NAVIGATION = [
-  '/app/recoveries',
-  '/app/billing/options',
-  '/app/promotions',
-  '/app/recovery-settings',
+  "/app/recoveries",
+  "/app/billing/options",
+  "/app/promotions",
+  "/app/recovery-settings",
 ] as const;
 
 export function missingActiveMerchantDemoNavigation(
   hrefs: readonly string[],
 ): string[] {
   const available = new Set(hrefs);
-  return ACTIVE_MERCHANT_DEMO_NAVIGATION.filter(
-    (href) => !available.has(href),
-  );
+  return ACTIVE_MERCHANT_DEMO_NAVIGATION.filter((href) => !available.has(href));
 }
 
 export type MerchantVideoCaptureStatus =
-  | 'captured'
-  | 'skipped-existing'
-  | 'skipped-deferred'
-  | 'failed';
+  "captured" | "skipped-existing" | "skipped-deferred" | "failed";
 
 export type MerchantVideoCaptureResult = {
   sceneId: string;
@@ -90,18 +80,18 @@ function browserLocale(locale: DocumentationLocale): string {
 }
 
 function sceneFilename(scene: MerchantVideoScene): string {
-  return `${String(scene.order).padStart(2, '0')}-${scene.id}.webm`;
+  return `${String(scene.order).padStart(2, "0")}-${scene.id}.webm`;
 }
 
 function videoRoot(locale: DocumentationLocale): string {
-  return path.join(ARTIFACTS_DIR, 'videos', locale);
+  return path.join(ARTIFACTS_DIR, "videos", locale);
 }
 
 function sceneOutputPath(
   locale: DocumentationLocale,
   scene: MerchantVideoScene,
 ): string {
-  return path.join(videoRoot(locale), 'scenes', sceneFilename(scene));
+  return path.join(videoRoot(locale), "scenes", sceneFilename(scene));
 }
 
 function sceneUsesDemoAction(
@@ -109,29 +99,29 @@ function sceneUsesDemoAction(
   action: MerchantVideoDemoAction,
 ): boolean {
   return scene.steps.some(
-    (step) => step.type === 'demoAction' && step.action === action,
+    (step) => step.type === "demoAction" && step.action === action,
   );
 }
 
 function requiredEnvironment(scene: MerchantVideoScene): string[] {
   const required: string[] = [];
-  if (scene.entry === 'shopify-admin') {
+  if (scene.entry === "shopify-admin") {
     required.push(
-      'SHOPIFY_STORE_ADMIN_URL',
-      'SHOPIFY_MERCHANT_APP_URL',
-      'SHOPIFY_APP_NAV_LABEL',
+      "SHOPIFY_STORE_ADMIN_URL",
+      "SHOPIFY_MERCHANT_APP_URL",
+      "SHOPIFY_APP_NAV_LABEL",
     );
   } else {
-    required.push('SHOPIFY_MERCHANT_APP_URL');
+    required.push("SHOPIFY_MERCHANT_APP_URL");
   }
   if (
-    sceneUsesDemoAction(scene, 'open-demo-recovery') ||
-    sceneUsesDemoAction(scene, 'open-demo-usage-recovery')
+    sceneUsesDemoAction(scene, "open-demo-recovery") ||
+    sceneUsesDemoAction(scene, "open-demo-usage-recovery")
   ) {
-    required.push('SHOPIFY_DEMO_RECOVERY_CUSTOMER');
+    required.push("SHOPIFY_DEMO_RECOVERY_CUSTOMER");
   }
-  if (sceneUsesDemoAction(scene, 'return-from-shopify-plan-selector')) {
-    required.push('SHOPIFY_APP_NAV_LABEL');
+  if (sceneUsesDemoAction(scene, "return-from-shopify-plan-selector")) {
+    required.push("SHOPIFY_APP_NAV_LABEL");
   }
   return [...new Set(required)];
 }
@@ -165,7 +155,7 @@ export function buildMerchantVideoPlan(
 
 export async function assertStorageState(): Promise<string> {
   const configured =
-    process.env.SHOPIFY_STORAGE_STATE_PATH ?? 'playwright/.auth/shopify.json';
+    process.env.SHOPIFY_STORAGE_STATE_PATH ?? "playwright/.auth/shopify.json";
   const storagePath = resolveRepositoryPath(configured);
   await fs.access(storagePath).catch(() => {
     throw new Error(
@@ -187,24 +177,24 @@ export function requiredEnv(name: string): string {
 
 export async function installDemoCursor(page: Page): Promise<void> {
   await page.evaluate(() => {
-    if (document.getElementById('moda-demo-cursor')) return;
-    const cursor = document.createElement('div');
-    cursor.id = 'moda-demo-cursor';
-    cursor.setAttribute('aria-hidden', 'true');
+    if (document.getElementById("moda-demo-cursor")) return;
+    const cursor = document.createElement("div");
+    cursor.id = "moda-demo-cursor";
+    cursor.setAttribute("aria-hidden", "true");
     Object.assign(cursor.style, {
-      position: 'fixed',
-      zIndex: '2147483647',
-      left: '34px',
-      top: '34px',
-      width: '22px',
-      height: '22px',
-      borderRadius: '50%',
-      border: '3px solid rgba(16, 90, 62, .95)',
-      background: 'rgba(255, 255, 255, .92)',
-      boxShadow: '0 2px 10px rgba(0, 0, 0, .28)',
-      pointerEvents: 'none',
-      transform: 'translate(-50%, -50%) scale(1)',
-      transition: 'left 420ms ease, top 420ms ease, transform 140ms ease',
+      position: "fixed",
+      zIndex: "2147483647",
+      left: "34px",
+      top: "34px",
+      width: "22px",
+      height: "22px",
+      borderRadius: "50%",
+      border: "3px solid rgba(16, 90, 62, .95)",
+      background: "rgba(255, 255, 255, .92)",
+      boxShadow: "0 2px 10px rgba(0, 0, 0, .28)",
+      pointerEvents: "none",
+      transform: "translate(-50%, -50%) scale(1)",
+      transition: "left 420ms ease, top 420ms ease, transform 140ms ease",
     });
     document.documentElement.append(cursor);
   });
@@ -217,7 +207,7 @@ async function moveDemoCursor(page: Page, locator: Locator): Promise<void> {
   const y = Math.round(box.y + Math.min(box.height / 2, 24));
   await page.evaluate(
     ({ x: nextX, y: nextY }) => {
-      const cursor = document.getElementById('moda-demo-cursor');
+      const cursor = document.getElementById("moda-demo-cursor");
       if (!(cursor instanceof HTMLElement)) return;
       cursor.style.left = `${nextX}px`;
       cursor.style.top = `${nextY}px`;
@@ -229,11 +219,11 @@ async function moveDemoCursor(page: Page, locator: Locator): Promise<void> {
 
 async function pulseDemoCursor(page: Page): Promise<void> {
   await page.evaluate(() => {
-    const cursor = document.getElementById('moda-demo-cursor');
+    const cursor = document.getElementById("moda-demo-cursor");
     if (!(cursor instanceof HTMLElement)) return;
-    cursor.style.transform = 'translate(-50%, -50%) scale(.68)';
+    cursor.style.transform = "translate(-50%, -50%) scale(.68)";
     window.setTimeout(() => {
-      cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+      cursor.style.transform = "translate(-50%, -50%) scale(1)";
     }, 170);
   });
 }
@@ -270,24 +260,17 @@ export async function demoScrollTo(
   locator: Locator,
   options: DemoScrollOptions = {},
 ): Promise<void> {
-  const {
-    settleMs = 1050,
-    block = 'center',
-    onlyIfNeeded = false,
-  } = options;
+  const { settleMs = 1050, block = "center", onlyIfNeeded = false } = options;
 
   if (onlyIfNeeded && (await locatorIsComfortablyVisible(locator))) return;
 
-  await locator.evaluate(
-    (element, requestedBlock) => {
-      element.scrollIntoView({
-        behavior: 'smooth',
-        block: requestedBlock,
-        inline: 'nearest',
-      });
-    },
-    block,
-  );
+  await locator.evaluate((element, requestedBlock) => {
+    element.scrollIntoView({
+      behavior: "smooth",
+      block: requestedBlock,
+      inline: "nearest",
+    });
+  }, block);
   await page.waitForTimeout(settleMs);
 }
 
@@ -314,10 +297,10 @@ export function merchantAdminUrlForRoute(
     );
   }
 
-  const normalizedRoute = route.startsWith('/') ? route : `/${route}`;
+  const normalizedRoute = route.startsWith("/") ? route : `/${route}`;
   url.pathname = `${appPrefix}${normalizedRoute}`;
-  url.search = '';
-  url.hash = '';
+  url.search = "";
+  url.hash = "";
   return url.toString();
 }
 
@@ -348,12 +331,12 @@ export async function locateMerchantContent(
     .frames()
     .map((frame) => frame.url())
     .filter(Boolean)
-    .join(', ');
+    .join(", ");
   throw new Error(
-    'Could not locate the Moda Interact merchant application navigation contract. ' +
+    "Could not locate the Moda Interact merchant application navigation contract. " +
       `Current page: ${page.url()}. ` +
-      `Frames: ${frameUrls || '(none)'}. ` +
-      'Confirm SHOPIFY_MERCHANT_APP_URL opens the installed app and the authenticated Shopify state is current.',
+      `Frames: ${frameUrls || "(none)"}. ` +
+      "Confirm SHOPIFY_MERCHANT_APP_URL opens the installed app and the authenticated Shopify state is current.",
   );
 }
 
@@ -361,23 +344,24 @@ async function assertActiveDemoFixture(
   content: MerchantContent,
 ): Promise<void> {
   const hrefs = await content
-    .locator('s-app-nav [href]')
+    .locator("s-app-nav [href]")
     .evaluateAll((elements) =>
       elements
-        .map((element) => element.getAttribute('href'))
+        .map((element) => element.getAttribute("href"))
         .filter((href): href is string => Boolean(href)),
     );
   const missing = missingActiveMerchantDemoNavigation(hrefs);
   if (missing.length === 0) return;
 
-  const current = hrefs.length ? hrefs.join(', ') : '(no merchant navigation links)';
+  const current = hrefs.length
+    ? hrefs.join(", ")
+    : "(no merchant navigation links)";
   throw new Error(
     `Merchant demo capture requires ${MERCHANT_VIDEO_FIXTURE_REQUIREMENT}. ` +
-      `Missing ACTIVE-only navigation routes: ${missing.join(', ')}. ` +
+      `Missing ACTIVE-only navigation routes: ${missing.join(", ")}. ` +
       `Current navigation: ${current}. Use a synthetic ACTIVE development shop before recording.`,
   );
 }
-
 
 export function disqualifyingActiveDemoWarnings(
   messages: readonly string[],
@@ -398,8 +382,8 @@ async function assertCleanActiveDemoFixture(
   if (warnings.length === 0) return;
 
   throw new Error(
-    'Merchant demo capture requires a clean ACTIVE fixture without a scheduled cancellation or pending plan change. ' +
-      `Current warning: ${warnings.join(' | ')}. Record onboarding on a fresh synthetic store first, or clear the pending lifecycle change before recording the ACTIVE walkthrough.`,
+    "Merchant demo capture requires a clean ACTIVE fixture without a scheduled cancellation or pending plan change. " +
+      `Current warning: ${warnings.join(" | ")}. Record onboarding on a fresh synthetic store first, or clear the pending lifecycle change before recording the ACTIVE walkthrough.`,
   );
 }
 
@@ -408,8 +392,14 @@ export function calculateTrimWindow(
   visualStartedAtMs: number,
   visualEndedAtMs: number,
 ): { startSeconds: number; durationSeconds: number } {
-  const startMs = Math.max(0, visualStartedAtMs - recordingStartedAtMs - VIDEO_TRIM_PREROLL_MS);
-  const endMs = Math.max(startMs + 250, visualEndedAtMs - recordingStartedAtMs + VIDEO_TRIM_POSTROLL_MS);
+  const startMs = Math.max(
+    0,
+    visualStartedAtMs - recordingStartedAtMs - VIDEO_TRIM_PREROLL_MS,
+  );
+  const endMs = Math.max(
+    startMs + 250,
+    visualEndedAtMs - recordingStartedAtMs + VIDEO_TRIM_POSTROLL_MS,
+  );
   return {
     startSeconds: startMs / 1000,
     durationSeconds: (endMs - startMs) / 1000,
@@ -422,25 +412,35 @@ export async function trimRecordedWebm(
   window: { startSeconds: number; durationSeconds: number },
 ): Promise<void> {
   try {
-    await execFileAsync('ffmpeg', [
-      '-hide_banner',
-      '-loglevel', 'error',
-      '-y',
-      '-ss', window.startSeconds.toFixed(3),
-      '-i', rawPath,
-      '-t', window.durationSeconds.toFixed(3),
-      '-an',
-      '-c:v', 'libvpx-vp9',
-      '-crf', String(VIDEO_INTERMEDIATE_CRF),
-      '-b:v', '0',
-      '-deadline', 'good',
-      '-cpu-used', String(VIDEO_INTERMEDIATE_CPU_USED),
-      '-row-mt', '1',
+    await execFileAsync("ffmpeg", [
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-y",
+      "-ss",
+      window.startSeconds.toFixed(3),
+      "-i",
+      rawPath,
+      "-t",
+      window.durationSeconds.toFixed(3),
+      "-an",
+      "-c:v",
+      "libvpx-vp9",
+      "-crf",
+      String(VIDEO_INTERMEDIATE_CRF),
+      "-b:v",
+      "0",
+      "-deadline",
+      "good",
+      "-cpu-used",
+      String(VIDEO_INTERMEDIATE_CPU_USED),
+      "-row-mt",
+      "1",
       outputPath,
     ]);
   } catch (error) {
     const code = (error as NodeJS.ErrnoException).code;
-    if (code === 'ENOENT') {
+    if (code === "ENOENT") {
       throw new Error(
         "ffmpeg is required to trim merchant demo recordings. Install it with 'brew install ffmpeg' and rerun the scene.",
       );
@@ -460,8 +460,8 @@ async function applyPrivacySelectors(
       .evaluateAll((elements) => {
         for (const element of elements) {
           if (!(element instanceof HTMLElement)) continue;
-          element.style.filter = 'blur(9px)';
-          element.style.userSelect = 'none';
+          element.style.filter = "blur(9px)";
+          element.style.userSelect = "none";
         }
       })
       .catch(() => undefined);
@@ -472,19 +472,20 @@ async function navigateMerchantRoute(
   page: Page,
   route: string,
 ): Promise<MerchantContent> {
-  const appUrl = requiredEnv('SHOPIFY_MERCHANT_APP_URL');
+  const appUrl = requiredEnv("SHOPIFY_MERCHANT_APP_URL");
   const targetUrl = merchantAdminUrlForRoute(appUrl, route);
-  await page.goto(targetUrl, { waitUntil: 'domcontentloaded' });
+  await page.goto(targetUrl, { waitUntil: "domcontentloaded" });
   await installDemoCursor(page);
   return locateMerchantContent(page);
 }
 
 function demoRecoveryCustomer(): string {
-  return requiredEnv('SHOPIFY_DEMO_RECOVERY_CUSTOMER');
+  return requiredEnv("SHOPIFY_DEMO_RECOVERY_CUSTOMER");
 }
 
 function demoFollowUpMinutes(): string {
-  const configured = process.env.SHOPIFY_DEMO_FOLLOW_UP_MINUTES?.trim() || '120';
+  const configured =
+    process.env.SHOPIFY_DEMO_FOLLOW_UP_MINUTES?.trim() || "120";
   const value = Number(configured);
   if (!Number.isInteger(value) || value < 60 || value > 10_080) {
     throw new Error(
@@ -495,7 +496,7 @@ function demoFollowUpMinutes(): string {
 }
 
 function demoKnowledgePurpose(): string {
-  return process.env.SHOPIFY_DEMO_KNOWLEDGE_PURPOSE?.trim() || 'Pricing';
+  return process.env.SHOPIFY_DEMO_KNOWLEDGE_PURPOSE?.trim() || "Pricing";
 }
 
 async function visibleTextLocator(page: Page, text: string): Promise<Locator> {
@@ -508,20 +509,24 @@ async function visibleTextLocator(page: Page, text: string): Promise<Locator> {
   throw new Error(`Could not find a visible '${text}' control in Shopify.`);
 }
 
-async function assertSyntheticRecoveryList(content: MerchantContent): Promise<void> {
-  const rows = content.locator('.recovery-list__row');
+async function assertSyntheticRecoveryList(
+  content: MerchantContent,
+): Promise<void> {
+  const rows = content.locator(".recovery-list__row");
   const count = await rows.count();
   if (count === 0) {
     throw new Error(
-      'Merchant demo recovery scenes require synthetic recovery fixtures, but the recovery list is empty.',
+      "Merchant demo recovery scenes require synthetic recovery fixtures, but the recovery list is empty.",
     );
   }
   for (let index = 0; index < count; index += 1) {
     const row = rows.nth(index);
-    const emailLocator = row.locator('.recovery-list__customer p[dir="auto"]').first();
+    const emailLocator = row
+      .locator('.recovery-list__customer p[dir="auto"]')
+      .first();
     if ((await emailLocator.count()) > 0) {
-      const email = (await emailLocator.textContent())?.trim() ?? '';
-      if (email && !email.endsWith('@example.invalid')) {
+      const email = (await emailLocator.textContent())?.trim() ?? "";
+      if (email && !email.endsWith("@example.invalid")) {
         throw new Error(
           `Refusing to record Recoveries because row ${index + 1} is not an @example.invalid synthetic fixture.`,
         );
@@ -529,9 +534,9 @@ async function assertSyntheticRecoveryList(content: MerchantContent): Promise<vo
       continue;
     }
     const name = (
-      await row.locator('.recovery-list__customer h3').first().textContent()
+      await row.locator(".recovery-list__customer h3").first().textContent()
     )?.trim();
-    if (name && name !== 'Guest') {
+    if (name && name !== "Guest") {
       throw new Error(
         `Refusing to record Recoveries because '${name}' has no synthetic @example.invalid fixture email.`,
       );
@@ -544,14 +549,14 @@ async function assertSyntheticRecoveryDetail(
   customerName: string,
 ): Promise<void> {
   await content
-    .locator('main.recovery-detail')
-    .waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
-  const heading = content.locator('.recovery-detail__header h1').first();
-  await heading.waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
-  const actualName = (await heading.textContent())?.trim() ?? '';
+    .locator("main.recovery-detail")
+    .waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
+  const heading = content.locator(".recovery-detail__header h1").first();
+  await heading.waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
+  const actualName = (await heading.textContent())?.trim() ?? "";
   if (actualName !== customerName) {
     throw new Error(
-      `Expected synthetic recovery '${customerName}' but opened '${actualName || '(unnamed)'}'.`,
+      `Expected synthetic recovery '${customerName}' but opened '${actualName || "(unnamed)"}'.`,
     );
   }
   const email = (
@@ -559,9 +564,9 @@ async function assertSyntheticRecoveryDetail(
       .locator('.recovery-detail__header p[dir="auto"]')
       .first()
       .textContent()
-      .catch(() => '')
+      .catch(() => "")
   )?.trim();
-  if (!email?.endsWith('@example.invalid')) {
+  if (!email?.endsWith("@example.invalid")) {
     throw new Error(
       `Refusing to record recovery detail for '${customerName}' because its customer email is not a synthetic @example.invalid fixture.`,
     );
@@ -574,24 +579,24 @@ async function openDemoRecovery(
 ): Promise<MerchantContent> {
   const customerName = demoRecoveryCustomer();
   const row = content
-    .locator('.recovery-list__row')
+    .locator(".recovery-list__row")
     .filter({ hasText: customerName })
     .first();
-  await row.waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
+  await row.waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
   const email = (
     await row
       .locator('.recovery-list__customer p[dir="auto"]')
       .first()
       .textContent()
-      .catch(() => '')
+      .catch(() => "")
   )?.trim();
-  if (!email?.endsWith('@example.invalid')) {
+  if (!email?.endsWith("@example.invalid")) {
     throw new Error(
       `Refusing to open '${customerName}' because the selected recovery is not a synthetic @example.invalid fixture.`,
     );
   }
   const link = row
-    .locator('.recovery-list__customer h3 a')
+    .locator(".recovery-list__customer h3 a")
     .filter({ hasText: customerName })
     .first();
   await demoClick(page, link);
@@ -605,11 +610,11 @@ async function openUsageHistory(
   content: MerchantContent,
 ): Promise<MerchantContent> {
   const link = content.locator('s-button[href*="/app/usage"]').first();
-  await link.waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
+  await link.waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
   await demoClick(page, link);
   const next = await locateMerchantContent(page);
-  await next.locator('.usage-history').waitFor({
-    state: 'visible',
+  await next.locator(".usage-history").waitFor({
+    state: "visible",
     timeout: READY_TIMEOUT_MS,
   });
   return next;
@@ -621,19 +626,24 @@ async function openDemoUsageRecovery(
 ): Promise<MerchantContent> {
   const customerName = demoRecoveryCustomer();
   const row = content
-    .locator('.usage-history__table tbody tr')
+    .locator(".usage-history__table tbody tr")
     .filter({ hasText: customerName })
     .first();
-  await row.waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
+  await row.waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
   const displayedCustomer = (
-    await row.locator('td:nth-child(3)').textContent().catch(() => '')
+    await row
+      .locator("td:nth-child(3)")
+      .textContent()
+      .catch(() => "")
   )?.trim();
   if (displayedCustomer !== customerName) {
     throw new Error(
       `Could not deterministically identify usage for synthetic recovery '${customerName}'.`,
     );
   }
-  const link = row.locator('td:nth-child(2) a[href*="/app/recoveries/"]').first();
+  const link = row
+    .locator('td:nth-child(2) a[href*="/app/recoveries/"]')
+    .first();
   await demoClick(page, link);
   const next = await locateMerchantContent(page);
   await assertSyntheticRecoveryDetail(next, customerName);
@@ -649,11 +659,11 @@ async function openPurchasedCreditHistory(
       '.moda-purchase-management-card a[href="/app/billing/recovery-credit-purchases"]',
     )
     .first();
-  await link.waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
+  await link.waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
   await demoClick(page, link);
   const next = await locateMerchantContent(page);
-  await next.locator('.moda-purchase-history').waitFor({
-    state: 'visible',
+  await next.locator(".moda-purchase-history").waitFor({
+    state: "visible",
     timeout: READY_TIMEOUT_MS,
   });
   return next;
@@ -663,15 +673,19 @@ async function showPlanChangePanel(
   page: Page,
   content: MerchantContent,
 ): Promise<MerchantContent> {
-  const button = content.locator('.moda-view-switch button').nth(1);
-  await button.waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
-  const insideForm = await button.evaluate((element) => Boolean(element.closest('form')));
+  const button = content.locator(".moda-view-switch button").nth(1);
+  await button.waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
+  const insideForm = await button.evaluate((element) =>
+    Boolean(element.closest("form")),
+  );
   if (insideForm) {
-    throw new Error('Refusing to use the billing Change plan switch because it unexpectedly belongs to a form.');
+    throw new Error(
+      "Refusing to use the billing Change plan switch because it unexpectedly belongs to a form.",
+    );
   }
   await demoClick(page, button);
-  await content.locator('.moda-billing-panel').waitFor({
-    state: 'visible',
+  await content.locator(".moda-billing-panel").waitFor({
+    state: "visible",
     timeout: READY_TIMEOUT_MS,
   });
   return content;
@@ -684,18 +698,20 @@ async function openShopifyPlanSelector(
   const link = content
     .locator('.moda-plan-actions a[href="/app/billing/select"]')
     .first();
-  await link.waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
+  await link.waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
   await demoClick(page, link);
   await page
-    .getByText('Select a plan', { exact: true })
+    .getByText("Select a plan", { exact: true })
     .first()
-    .waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
+    .waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
   await installDemoCursor(page);
   return null;
 }
 
-async function returnFromShopifyPlanSelector(page: Page): Promise<MerchantContent> {
-  const appLabel = requiredEnv('SHOPIFY_APP_NAV_LABEL');
+async function returnFromShopifyPlanSelector(
+  page: Page,
+): Promise<MerchantContent> {
+  const appLabel = requiredEnv("SHOPIFY_APP_NAV_LABEL");
   const appLink = await visibleTextLocator(page, appLabel);
   await demoClick(page, appLink);
   const next = await locateMerchantContent(page);
@@ -703,7 +719,7 @@ async function returnFromShopifyPlanSelector(page: Page): Promise<MerchantConten
   await next
     .locator('section[aria-label="Recovery overview"]')
     .first()
-    .waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
+    .waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
   await assertCleanActiveDemoFixture(next);
   return next;
 }
@@ -711,15 +727,15 @@ async function returnFromShopifyPlanSelector(page: Page): Promise<MerchantConten
 async function selectRecoveryOffer(
   page: Page,
   content: MerchantContent,
-  value: 'FIXED' | 'AI_BEST_APPLICABLE',
+  value: "FIXED" | "AI_BEST_APPLICABLE",
 ): Promise<void> {
   const input = content
     .locator(`input[name="recoveryOfferMode"][value="${value}"]`)
     .first();
-  await input.waitFor({ state: 'attached', timeout: READY_TIMEOUT_MS });
+  await input.waitFor({ state: "attached", timeout: READY_TIMEOUT_MS });
   if (await input.isChecked()) return;
-  const label = input.locator('xpath=ancestor::label[1]');
-  await label.waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
+  const label = input.locator("xpath=ancestor::label[1]");
+  await label.waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
   await demoClick(page, label);
   if (!(await input.isChecked())) {
     throw new Error(`Recovery offer mode '${value}' did not become selected.`);
@@ -730,22 +746,26 @@ async function showFixedDiscountExample(
   page: Page,
   content: MerchantContent,
 ): Promise<MerchantContent> {
-  await selectRecoveryOffer(page, content, 'FIXED');
-  const discounts = content.locator('.moda-recovery-discount-card:not(.is-disabled)');
-  await discounts.first().waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
+  await selectRecoveryOffer(page, content, "FIXED");
+  const discounts = content.locator(
+    ".moda-recovery-discount-card:not(.is-disabled)",
+  );
+  await discounts
+    .first()
+    .waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
   const configured = process.env.SHOPIFY_DEMO_FIXED_DISCOUNT_LABEL?.trim();
   const card = configured
     ? discounts.filter({ hasText: configured }).first()
     : discounts.first();
-  await card.waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
+  await card.waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
   const radio = card.locator('input[type="radio"]');
   if (!(await radio.isChecked())) await demoClick(page, card);
   if (!(await radio.isChecked())) {
     throw new Error(
-      `Could not select the configured synthetic Shopify discount${configured ? ` '${configured}'` : ''}.`,
+      `Could not select the configured synthetic Shopify discount${configured ? ` '${configured}'` : ""}.`,
     );
   }
-  await demoScrollTo(page, card, { block: 'center' });
+  await demoScrollTo(page, card, { block: "center" });
   return content;
 }
 
@@ -753,12 +773,12 @@ async function showAiDiscountOption(
   page: Page,
   content: MerchantContent,
 ): Promise<MerchantContent> {
-  await selectRecoveryOffer(page, content, 'AI_BEST_APPLICABLE');
+  await selectRecoveryOffer(page, content, "AI_BEST_APPLICABLE");
   const input = content
     .locator('input[name="recoveryOfferMode"][value="AI_BEST_APPLICABLE"]')
     .first();
-  const label = input.locator('xpath=ancestor::label[1]');
-  await demoScrollTo(page, label, { block: 'center' });
+  const label = input.locator("xpath=ancestor::label[1]");
+  await demoScrollTo(page, label, { block: "center" });
   return content;
 }
 
@@ -767,17 +787,19 @@ async function showFollowUpExample(
   content: MerchantContent,
 ): Promise<MerchantContent> {
   const checkbox = content.locator('input[name="followUpEnabled"]').first();
-  await checkbox.waitFor({ state: 'attached', timeout: READY_TIMEOUT_MS });
+  await checkbox.waitFor({ state: "attached", timeout: READY_TIMEOUT_MS });
   if (!(await checkbox.isChecked())) {
-    const label = checkbox.locator('xpath=ancestor::label[1]');
-    await label.waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
+    const label = checkbox.locator("xpath=ancestor::label[1]");
+    await label.waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
     await demoClick(page, label);
   }
   if (!(await checkbox.isChecked())) {
-    throw new Error('Could not enable the local no-response follow-up example.');
+    throw new Error(
+      "Could not enable the local no-response follow-up example.",
+    );
   }
-  const delay = content.locator('#followUpDelayMinutes').first();
-  await delay.waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
+  const delay = content.locator("#followUpDelayMinutes").first();
+  await delay.waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
   await demoScrollTo(page, delay, { onlyIfNeeded: true });
   await moveDemoCursor(page, delay);
   await delay.fill(demoFollowUpMinutes());
@@ -789,13 +811,21 @@ async function selectKnowledgePurpose(
   page: Page,
   select: Locator,
 ): Promise<void> {
-  await select.waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
+  await select.waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
   const requested = demoKnowledgePurpose();
-  const options = await select.locator('option').allTextContents();
-  const label = options.map((option) => option.trim()).find((option) => option === requested)
-    ?? options.map((option) => option.trim()).find((option) => option === 'Product information')
-    ?? options.map((option) => option.trim()).find(Boolean);
-  if (!label) throw new Error('Merchant Knowledge purpose selector has no available options.');
+  const options = await select.locator("option").allTextContents();
+  const label =
+    options
+      .map((option) => option.trim())
+      .find((option) => option === requested) ??
+    options
+      .map((option) => option.trim())
+      .find((option) => option === "Product information") ??
+    options.map((option) => option.trim()).find(Boolean);
+  if (!label)
+    throw new Error(
+      "Merchant Knowledge purpose selector has no available options.",
+    );
   await demoScrollTo(page, select, { onlyIfNeeded: true });
   await moveDemoCursor(page, select);
   await select.selectOption({ label });
@@ -806,7 +836,7 @@ async function showKnowledgeWebPricing(
   page: Page,
   content: MerchantContent,
 ): Promise<MerchantContent> {
-  const form = content.locator('.moda-merchant-knowledge-web-form').first();
+  const form = content.locator(".moda-merchant-knowledge-web-form").first();
   const select = form.locator('select[name="purposeKey"]').first();
   await selectKnowledgePurpose(page, select);
   return content;
@@ -816,10 +846,10 @@ async function showKnowledgeUploadPricing(
   page: Page,
   content: MerchantContent,
 ): Promise<MerchantContent> {
-  const form = content.locator('.moda-merchant-knowledge-upload-form').first();
-  const purpose = form.locator('select').first();
+  const form = content.locator(".moda-merchant-knowledge-upload-form").first();
+  const purpose = form.locator("select").first();
   await selectKnowledgePurpose(page, purpose);
-  const dataFormat = form.locator('select').nth(1);
+  const dataFormat = form.locator("select").nth(1);
   if (await dataFormat.isVisible().catch(() => false)) {
     await demoScrollTo(page, dataFormat, { onlyIfNeeded: true });
     await moveDemoCursor(page, dataFormat);
@@ -833,34 +863,36 @@ async function runDemoAction(
   content: MerchantContent | null,
   action: MerchantVideoDemoAction,
 ): Promise<MerchantContent | null> {
-  if (action === 'return-from-shopify-plan-selector') {
+  if (action === "return-from-shopify-plan-selector") {
     return returnFromShopifyPlanSelector(page);
   }
   if (!content) {
-    throw new Error(`Demo action '${action}' requires the merchant application to be visible.`);
+    throw new Error(
+      `Demo action '${action}' requires the merchant application to be visible.`,
+    );
   }
   switch (action) {
-    case 'open-demo-recovery':
+    case "open-demo-recovery":
       return openDemoRecovery(page, content);
-    case 'open-usage-history':
+    case "open-usage-history":
       return openUsageHistory(page, content);
-    case 'open-demo-usage-recovery':
+    case "open-demo-usage-recovery":
       return openDemoUsageRecovery(page, content);
-    case 'open-purchased-credit-history':
+    case "open-purchased-credit-history":
       return openPurchasedCreditHistory(page, content);
-    case 'show-plan-change-panel':
+    case "show-plan-change-panel":
       return showPlanChangePanel(page, content);
-    case 'open-shopify-plan-selector':
+    case "open-shopify-plan-selector":
       return openShopifyPlanSelector(page, content);
-    case 'show-fixed-discount-example':
+    case "show-fixed-discount-example":
       return showFixedDiscountExample(page, content);
-    case 'show-ai-discount-option':
+    case "show-ai-discount-option":
       return showAiDiscountOption(page, content);
-    case 'show-follow-up-example':
+    case "show-follow-up-example":
       return showFollowUpExample(page, content);
-    case 'show-knowledge-web-pricing':
+    case "show-knowledge-web-pricing":
       return showKnowledgeWebPricing(page, content);
-    case 'show-knowledge-upload-pricing':
+    case "show-knowledge-upload-pricing":
       return showKnowledgeUploadPricing(page, content);
   }
 }
@@ -870,12 +902,12 @@ async function runStep(
   content: MerchantContent | null,
   step: MerchantVideoStep,
 ): Promise<MerchantContent | null> {
-  if (step.type === 'hold') {
+  if (step.type === "hold") {
     await page.waitForTimeout(step.durationMs);
     return content;
   }
 
-  if (step.type === 'demoAction') {
+  if (step.type === "demoAction") {
     return runDemoAction(page, content, step.action);
   }
 
@@ -886,13 +918,13 @@ async function runStep(
   }
 
   const target = content.locator(step.locator).first();
-  await target.waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
+  await target.waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
 
-  if (step.type === 'openDisclosure') {
+  if (step.type === "openDisclosure") {
     const tagName = await target.evaluate((element) =>
       element.tagName.toLowerCase(),
     );
-    if (tagName !== 'details') {
+    if (tagName !== "details") {
       throw new Error(
         `VIDEO-001 openDisclosure may target only a native <details> element. ` +
           `Locator '${step.locator}' resolved to <${tagName}>.`,
@@ -903,8 +935,8 @@ async function runStep(
       (element) => (element as HTMLDetailsElement).open,
     );
     if (!alreadyOpen) {
-      const summary = target.locator(':scope > summary').first();
-      await summary.waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
+      const summary = target.locator(":scope > summary").first();
+      await summary.waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
       await demoClick(page, summary);
       const opened = await target.evaluate(
         (element) => (element as HTMLDetailsElement).open,
@@ -929,13 +961,13 @@ async function prepareShopifyLaunch(
   scene: MerchantVideoScene,
   markVisualStart: () => void,
 ): Promise<MerchantContent> {
-  const storeAdminUrl = requiredEnv('SHOPIFY_STORE_ADMIN_URL');
-  const appLabel = requiredEnv('SHOPIFY_APP_NAV_LABEL');
-  await page.goto(storeAdminUrl, { waitUntil: 'domcontentloaded' });
+  const storeAdminUrl = requiredEnv("SHOPIFY_STORE_ADMIN_URL");
+  const appLabel = requiredEnv("SHOPIFY_APP_NAV_LABEL");
+  await page.goto(storeAdminUrl, { waitUntil: "domcontentloaded" });
   await installDemoCursor(page);
 
   const appLink = page.getByText(appLabel, { exact: true }).first();
-  await appLink.waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
+  await appLink.waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
   markVisualStart();
   await page.waitForTimeout(900);
   await demoClick(page, appLink);
@@ -948,9 +980,9 @@ async function prepareShopifyLaunch(
     // changing. Preserve the visible launch click, then use the configured
     // installed-app URL as a deterministic recovery path if the host did not
     // finish embedding the app quickly enough.
-    const appUrl = requiredEnv('SHOPIFY_MERCHANT_APP_URL');
-    const targetUrl = merchantAdminUrlForRoute(appUrl, '/app');
-    await page.goto(targetUrl, { waitUntil: 'domcontentloaded' });
+    const appUrl = requiredEnv("SHOPIFY_MERCHANT_APP_URL");
+    const targetUrl = merchantAdminUrlForRoute(appUrl, "/app");
+    await page.goto(targetUrl, { waitUntil: "domcontentloaded" });
     await installDemoCursor(page);
     content = await locateMerchantContent(page);
   }
@@ -958,7 +990,7 @@ async function prepareShopifyLaunch(
   await content
     .locator(scene.readyLocator)
     .first()
-    .waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
+    .waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
   await assertCleanActiveDemoFixture(content);
   return content;
 }
@@ -972,9 +1004,10 @@ async function prepareMerchantScene(
   await content
     .locator(scene.readyLocator)
     .first()
-    .waitFor({ state: 'visible', timeout: READY_TIMEOUT_MS });
-  if (scene.route === '/app/recoveries') await assertSyntheticRecoveryList(content);
-  if (scene.route === '/app') await assertCleanActiveDemoFixture(content);
+    .waitFor({ state: "visible", timeout: READY_TIMEOUT_MS });
+  if (scene.route === "/app/recoveries")
+    await assertSyntheticRecoveryList(content);
+  if (scene.route === "/app") await assertCleanActiveDemoFixture(content);
   return content;
 }
 
@@ -983,11 +1016,11 @@ async function captureScene(
   scene: MerchantVideoScene,
   storageState: string,
 ): Promise<MerchantVideoCaptureResult> {
-  if (scene.capture === 'deferred') {
+  if (scene.capture === "deferred") {
     return {
       sceneId: scene.id,
       title: scene.title,
-      status: 'skipped-deferred',
+      status: "skipped-deferred",
       ...(scene.deferredReason ? { reason: scene.deferredReason } : {}),
     };
   }
@@ -1001,7 +1034,7 @@ async function captureScene(
     return {
       sceneId: scene.id,
       title: scene.title,
-      status: 'skipped-existing',
+      status: "skipped-existing",
       outputPath,
     };
   }
@@ -1011,8 +1044,8 @@ async function captureScene(
 
   const tempDir = path.join(
     videoRoot(request.locale),
-    '.raw',
-    `${String(scene.order).padStart(2, '0')}-${scene.id}`,
+    ".raw",
+    `${String(scene.order).padStart(2, "0")}-${scene.id}`,
   );
   await fs.rm(tempDir, { recursive: true, force: true });
   await fs.mkdir(tempDir, { recursive: true });
@@ -1021,8 +1054,8 @@ async function captureScene(
     headless: !request.headed,
     args: [
       ...VIDEO_CAPTURE_CHROMIUM_ARGS,
-      '--disable-blink-features=AutomationControlled',
-      '--disable-features=WebAuthentication,WebAuthenticationCustomUI',
+      "--disable-blink-features=AutomationControlled",
+      "--disable-features=WebAuthentication,WebAuthenticationCustomUI",
     ],
   });
   const context = await browser.newContext({
@@ -1032,7 +1065,7 @@ async function captureScene(
       height: VIDEO_CAPTURE_CSS_HEIGHT,
     },
     deviceScaleFactor: VIDEO_CAPTURE_DEVICE_SCALE_FACTOR,
-    reducedMotion: 'no-preference',
+    reducedMotion: "no-preference",
     locale: browserLocale(request.locale),
     recordVideo: {
       dir: tempDir,
@@ -1048,7 +1081,7 @@ async function captureScene(
 
   try {
     let content: MerchantContent | null;
-    if (scene.entry === 'shopify-admin') {
+    if (scene.entry === "shopify-admin") {
       content = await prepareShopifyLaunch(page, scene, () => {
         visualStartedAt = performance.now();
       });
@@ -1068,7 +1101,8 @@ async function captureScene(
     await browser.close();
   }
 
-  if (!video) throw new Error(`Playwright did not create a video for '${scene.id}'.`);
+  if (!video)
+    throw new Error(`Playwright did not create a video for '${scene.id}'.`);
   const rawPath = await video.path();
   const trimWindow = calculateTrimWindow(
     recordingStartedAt,
@@ -1081,7 +1115,7 @@ async function captureScene(
   return {
     sceneId: scene.id,
     title: scene.title,
-    status: 'captured',
+    status: "captured",
     outputPath,
   };
 }
@@ -1090,15 +1124,15 @@ export async function captureMerchantDemo(
   request: MerchantVideoCaptureRequest,
 ): Promise<MerchantVideoCaptureResult[]> {
   assertVideoQualityProfile();
-  if (request.locale !== 'en') {
+  if (request.locale !== "en") {
     throw new Error(
       `VIDEO-001 captures English only. Requested locale '${request.locale}' is not supported yet.`,
     );
   }
 
   const plan = buildMerchantVideoPlan(request.locale, request.sceneId);
-  const requiresBrowser = plan.some(({ scene }) => scene.capture === 'enabled');
-  const storageState = requiresBrowser ? await assertStorageState() : '';
+  const requiresBrowser = plan.some(({ scene }) => scene.capture === "enabled");
+  const storageState = requiresBrowser ? await assertStorageState() : "";
   const results: MerchantVideoCaptureResult[] = [];
 
   for (const { scene } of plan) {
@@ -1109,7 +1143,7 @@ export async function captureMerchantDemo(
       results.push({
         sceneId: scene.id,
         title: scene.title,
-        status: 'failed',
+        status: "failed",
         reason: error instanceof Error ? error.message : String(error),
       });
     }
@@ -1117,7 +1151,7 @@ export async function captureMerchantDemo(
 
   const reportDir = videoRoot(request.locale);
   await fs.mkdir(reportDir, { recursive: true });
-  const reportPath = path.join(reportDir, 'capture-report.json');
+  const reportPath = path.join(reportDir, "capture-report.json");
   await fs.writeFile(
     reportPath,
     JSON.stringify(
@@ -1129,8 +1163,8 @@ export async function captureMerchantDemo(
       },
       null,
       2,
-    ) + '\n',
-    'utf8',
+    ) + "\n",
+    "utf8",
   );
 
   return results;
