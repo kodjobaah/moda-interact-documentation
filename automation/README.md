@@ -73,7 +73,6 @@ The normal merchant walkthrough remains strictly read-only. The onboarding recor
 
 Voice generation, subtitles, final FFmpeg composition, and YouTube publication belong to later video tasks and are intentionally absent from VIDEO-001.
 
-
 For the one-shot onboarding video, `SHOPIFY_ONBOARDING_STORE_ITEM_TYPES` may contain exact visible item-type checkbox labels separated by `|`. The recorder shows these checkboxes and makes the configured selection before leaving onboarding.
 
 ## Local voice-over contract (VIDEO-002)

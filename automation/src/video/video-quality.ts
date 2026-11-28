@@ -26,8 +26,8 @@ export const VIDEO_INTERMEDIATE_CPU_USED = 2;
 
 /** Final YouTube master: high-quality H.264 4K, encoded only once per scene. */
 export const VIDEO_FINAL_CRF = 12;
-export const VIDEO_FINAL_PRESET = 'slow';
-export const VIDEO_FINAL_TUNE = 'animation';
+export const VIDEO_FINAL_PRESET = "slow";
+export const VIDEO_FINAL_TUNE = "animation";
 
 export function assertVideoQualityProfile(): void {
   const physicalWidth = Math.round(
@@ -48,7 +48,7 @@ export function assertVideoQualityProfile(): void {
 
 export function videoQualityReport(): Record<string, unknown> {
   return {
-    profile: 'native-4k-ui',
+    profile: "native-4k-ui",
     cssViewport: {
       width: VIDEO_CAPTURE_CSS_WIDTH,
       height: VIDEO_CAPTURE_CSS_HEIGHT,
@@ -61,12 +61,12 @@ export function videoQualityReport(): Record<string, unknown> {
     },
     fps: VIDEO_OUTPUT_FPS,
     intermediate: {
-      codec: 'vp9',
+      codec: "vp9",
       crf: VIDEO_INTERMEDIATE_CRF,
       cpuUsed: VIDEO_INTERMEDIATE_CPU_USED,
     },
     final: {
-      codec: 'h264',
+      codec: "h264",
       crf: VIDEO_FINAL_CRF,
       preset: VIDEO_FINAL_PRESET,
       tune: VIDEO_FINAL_TUNE,

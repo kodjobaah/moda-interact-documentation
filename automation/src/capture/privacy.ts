@@ -1,4 +1,4 @@
-import type { FrameLocator, Locator, Page } from 'playwright';
+import type { FrameLocator, Locator, Page } from "playwright";
 
 export function buildMaskLocators(
   page: Page,

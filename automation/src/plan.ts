@@ -1,9 +1,9 @@
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import { CAPTURE_TARGETS } from '../config/capture-targets.js';
-import type { DocumentationLocale } from './locales.js';
-import type { ManualKind, ScreenshotManifestEntry } from './manifest.js';
-import { MANUALS_DIR } from './paths.js';
+import fs from "node:fs/promises";
+import path from "node:path";
+import { CAPTURE_TARGETS } from "../config/capture-targets.js";
+import type { DocumentationLocale } from "./locales.js";
+import type { ManualKind, ScreenshotManifestEntry } from "./manifest.js";
+import { MANUALS_DIR } from "./paths.js";
 
 export type PlanRow = ScreenshotManifestEntry & {
   configured: boolean;
@@ -19,7 +19,8 @@ export async function buildCapturePlan(
 ): Promise<PlanRow[]> {
   const rows = manifest.filter((entry) => {
     if (filters.manual && entry.manual !== filters.manual) return false;
-    if (filters.screenshotId && entry.screenshotId !== filters.screenshotId) return false;
+    if (filters.screenshotId && entry.screenshotId !== filters.screenshotId)
+      return false;
     return true;
   });
 
@@ -28,7 +29,7 @@ export async function buildCapturePlan(
       const target = CAPTURE_TARGETS[entry.screenshotId];
       const outputPath = path.join(
         MANUALS_DIR,
-        entry.filenamePattern.replace('<locale>', locale),
+        entry.filenamePattern.replace("<locale>", locale),
       );
       const outputExists = await fs
         .access(outputPath)
@@ -39,7 +40,9 @@ export async function buildCapturePlan(
         ...entry,
         configured: Boolean(target),
         localeSupported: Boolean(
-          target && (!target.supportedLocales || target.supportedLocales.includes(locale)),
+          target &&
+          (!target.supportedLocales ||
+            target.supportedLocales.includes(locale)),
         ),
         outputPath,
         outputExists,
@@ -54,7 +57,7 @@ export function assertCompleteCoverage(rows: PlanRow[]): void {
     throw new Error(
       `Capture configuration is incomplete. Missing target(s): ${missing
         .map((row) => row.screenshotId)
-        .join(', ')}. Run npm run capture:plan for details.`,
+        .join(", ")}. Run npm run capture:plan for details.`,
     );
   }
 }

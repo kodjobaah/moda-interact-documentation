@@ -120,7 +120,6 @@ The support scene is intentionally **deferred** in VIDEO-001 because
 the current merchant-support route can mark unread administrative messages as read during page load.
 That implicit POST would violate the read-only recording contract.
 
-
 ### Fresh-store onboarding video
 
 Onboarding is intentionally a **separate one-shot capture flow** because it changes durable state. A fresh

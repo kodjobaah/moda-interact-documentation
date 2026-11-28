@@ -9,19 +9,19 @@ export function parseCliArgs(argv: string[]): CliArgs {
 
   for (let index = 0; index < rest.length; index += 1) {
     const token = rest[index];
-    if (!token?.startsWith('--')) {
-      throw new Error(`Unexpected argument: ${token ?? ''}`);
+    if (!token?.startsWith("--")) {
+      throw new Error(`Unexpected argument: ${token ?? ""}`);
     }
 
     const raw = token.slice(2);
-    const equalsIndex = raw.indexOf('=');
+    const equalsIndex = raw.indexOf("=");
     if (equalsIndex >= 0) {
       options[raw.slice(0, equalsIndex)] = raw.slice(equalsIndex + 1);
       continue;
     }
 
     const next = rest[index + 1];
-    if (next && !next.startsWith('--')) {
+    if (next && !next.startsWith("--")) {
       options[raw] = next;
       index += 1;
     } else {
@@ -37,7 +37,7 @@ export function stringOption(
   name: string,
 ): string | undefined {
   const value = options[name];
-  return typeof value === 'string' ? value : undefined;
+  return typeof value === "string" ? value : undefined;
 }
 
 export function booleanOption(
