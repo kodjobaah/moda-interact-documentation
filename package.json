@@ -18,6 +18,7 @@
     "capture:all-locales": "tsx automation/src/cli.ts capture-all-locales",
     "video:merchant:plan": "tsx automation/src/cli.ts video-merchant-plan",
     "video:merchant:capture": "tsx automation/src/cli.ts video-merchant-capture",
+    "demo:targeted-outreach": "node --import tsx automation/src/video/targeted-outreach-demo.ts",
     "video:merchant:narrate": "tsx automation/src/cli.ts video-merchant-narrate",
     "video:merchant:render": "tsx automation/src/cli.ts video-merchant-render",
     "video:merchant:onboarding:plan": "tsx automation/src/cli.ts video-merchant-onboarding-plan",

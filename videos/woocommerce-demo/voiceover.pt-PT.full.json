@@ -1,0 +1,61 @@
+{
+  "title": "Moda Interact para WooCommerce — Da recuperação ao checkout",
+  "languageName": "Português (Portugal)",
+  "metadataLanguage": "por",
+  "wordPressLanguage": "pt-PT",
+  "voice": "Joana",
+  "replayLabel": "Reconstituição · loja de teste",
+  "restoreLabel": "Voltar ao checkout",
+  "scenes": [
+    {
+      "id": "pt-read-access",
+      "title": "Acesso de leitura",
+      "text": "No WooCommerce, o comerciante autoriza o acesso de leitura da Moda Interact. Aqui pode confirmar que a autorização está ativa antes de configurar a recuperação de checkouts."
+    },
+    {
+      "id": "pt-recovery-settings",
+      "title": "Consentimento e seleção manual",
+      "text": "Nas Definições de recuperação, o comerciante ativa a caixa de consentimento para WhatsApp. Deixa a recuperação automática desligada para escolher quais os carrinhos que quer recuperar."
+    },
+    {
+      "id": "pt-original-checkout",
+      "title": "O carrinho original",
+      "text": "Este é o carrinho de demonstração. A caixa de consentimento aparece desmarcada. Quando um cliente aceita receber mensagens e sai sem finalizar a compra, o carrinho pode ficar disponível para recuperação."
+    },
+    {
+      "id": "pt-manual-approval",
+      "title": "Escolher o carrinho em Recuperações",
+      "text": "Nesta reconstituição, o comerciante seleciona o carrinho em A aguardar aprovação. A aprovação autoriza apenas a primeira mensagem. A seguir, abrimos a recuperação desse mesmo carrinho e consultamos a conversa guardada."
+    },
+    {
+      "id": "pt-recovery-record",
+      "title": "Abrir a recuperação selecionada",
+      "text": "Em Recuperações, vemos os checkouts cujas mensagens chegaram ao cliente. Os outros separadores mostram o que aguarda aprovação ou envio, o histórico de finalização de compra e as falhas de entrega. Cada checkout mostra o ciclo mais recente. Se houver ciclos anteriores, podemos consultar os carrinhos, os estados e as conversas de cada ciclo. Vamos abrir o carrinho que selecionámos."
+    },
+    {
+      "id": "pt-whatsapp",
+      "title": "O carrinho e a conversa de WhatsApp",
+      "text": "Neste registo vemos os artigos do mesmo carrinho e a mensagem de WhatsApp que o cliente recebeu. A resposta do cliente fica na conversa. O assistente pode responder com base nos artigos do carrinho e, se houver um cupão elegível, sugerir uma oferta da loja."
+    },
+    {
+      "id": "pt-human",
+      "title": "O comerciante entra na conversa",
+      "text": "Depois de o cliente responder, o comerciante pode clicar em Assumir controlo e responder na mesma conversa de WhatsApp enquanto a janela de resposta estiver aberta. Quando terminar, pode escolher Retomar IA para devolver a conversa ao assistente."
+    },
+    {
+      "id": "pt-restore-link",
+      "title": "Abrir a ligação da mensagem",
+      "text": "Agora seguimos a ligação da mensagem de WhatsApp desta recuperação. A ligação leva o cliente à confirmação do carrinho no WooCommerce."
+    },
+    {
+      "id": "pt-restore-confirmation",
+      "title": "Confirmar o restauro do carrinho",
+      "text": "Antes de substituir o carrinho atual, o WooCommerce pede uma confirmação. O cliente pode ler o aviso e decidir se quer recuperar os artigos. Vamos confirmar para voltar ao checkout."
+    },
+    {
+      "id": "pt-restored-checkout",
+      "title": "O mesmo carrinho no checkout",
+      "text": "O checkout abre com os mesmos artigos e quantidades do carrinho original. Se houver um cupão válido aplicado à recuperação, o desconto aparece no resumo. O cliente pode rever tudo antes de avançar com o pagamento."
+    }
+  ]
+}

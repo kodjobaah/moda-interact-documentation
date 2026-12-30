@@ -1,0 +1,82 @@
+{
+  "cs": {
+    "title": "Nabídka obnovy",
+    "fixedDiscount": "Vždy použít konkrétní slevu Shopify"
+  },
+  "da": {
+    "title": "Gendannelsestilbud",
+    "fixedDiscount": "Brug altid en bestemt Shopify-rabat"
+  },
+  "de": {
+    "title": "Wiederherstellungsangebot",
+    "fixedDiscount": "Immer einen bestimmten Shopify-Rabatt verwenden"
+  },
+  "en": {
+    "title": "Recovery offer",
+    "fixedDiscount": "Always use a specific Shopify discount"
+  },
+  "es": {
+    "title": "Oferta de recuperación",
+    "fixedDiscount": "Usar siempre un descuento específico de Shopify"
+  },
+  "fi": {
+    "title": "Palautustarjous",
+    "fixedDiscount": "Käytä aina tiettyä Shopify-alennusta"
+  },
+  "fr": {
+    "title": "Offre de récupération",
+    "fixedDiscount": "Toujours utiliser une remise Shopify précise"
+  },
+  "it": {
+    "title": "Offerta di recupero",
+    "fixedDiscount": "Usa sempre uno sconto Shopify specifico"
+  },
+  "ja": {
+    "title": "回復オファー",
+    "fixedDiscount": "指定したShopify割引を常に使用"
+  },
+  "ko": {
+    "title": "복구 혜택",
+    "fixedDiscount": "항상 특정 Shopify 할인 사용"
+  },
+  "nb": {
+    "title": "Gjenopprettingstilbud",
+    "fixedDiscount": "Bruk alltid en bestemt Shopify-rabatt"
+  },
+  "nl": {
+    "title": "Herstelaanbod",
+    "fixedDiscount": "Altijd een specifieke Shopify-korting gebruiken"
+  },
+  "pl": {
+    "title": "Oferta odzyskiwania",
+    "fixedDiscount": "Zawsze używaj konkretnego rabatu Shopify"
+  },
+  "pt-BR": {
+    "title": "Oferta de recuperação",
+    "fixedDiscount": "Sempre usar um desconto específico da Shopify"
+  },
+  "pt-PT": {
+    "title": "Oferta de recuperação",
+    "fixedDiscount": "Usar sempre um desconto específico da Shopify"
+  },
+  "sv": {
+    "title": "Återställningserbjudande",
+    "fixedDiscount": "Använd alltid en specifik Shopify-rabatt"
+  },
+  "th": {
+    "title": "ข้อเสนอการกู้คืน",
+    "fixedDiscount": "ใช้ส่วนลด Shopify ที่ระบุเสมอ"
+  },
+  "tr": {
+    "title": "Kurtarma teklifi",
+    "fixedDiscount": "Her zaman belirli bir Shopify indirimi kullan"
+  },
+  "zh-Hans": {
+    "title": "恢复优惠",
+    "fixedDiscount": "始终使用指定的 Shopify 折扣"
+  },
+  "zh-Hant": {
+    "title": "恢復優惠",
+    "fixedDiscount": "一律使用指定的 Shopify 折扣"
+  }
+}
