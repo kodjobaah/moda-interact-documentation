@@ -1,0 +1,522 @@
+{
+  "cs": [
+    [
+      "Cílené připomenutí nákupu",
+      "Obchod na platformě {platform} chce oslovit zákazníka v zemi {country}."
+    ],
+    [
+      "Testovací košík s vyšší hodnotou",
+      "V Commerce Studio sestavíme testovací košík s vyšší hodnotou. Přidáme produkty obchodu a nastavíme jejich množství."
+    ],
+    [
+      "Testovací číslo zákazníka",
+      "Jako zemi zákazníka zvolíme {country}. Studio automaticky vygeneruje testovací telefonní číslo pro tuto zemi."
+    ],
+    [
+      "Vytvoření slevového kódu",
+      "V administraci obchodu vytvoříme kód {coupon} na desetiprocentní slevu a omezíme ho na vybraný produkt."
+    ],
+    [
+      "Sleva na vybraný produkt",
+      "V nastavení obnovy nákupu ponecháme jediný kód: {coupon}. Platí pro vybraný produkt v košíku."
+    ],
+    [
+      "První zpráva na WhatsAppu",
+      "Commerce Studio simuluje první zprávu WhatsApp, kterou by zákazník viděl na telefonu po schválení v Moda Interact. V první zprávě v jazyce zákazníka je košík i slevový kód. Zpráva se v simulaci neodesílá."
+    ]
+  ],
+  "da": [
+    [
+      "Målrettet kurvpåmindelse",
+      "En butik på {platform} vil nå en kunde i {country}."
+    ],
+    [
+      "En testkurv med høj værdi",
+      "I Commerce Studio samler vi en testkurv med høj værdi ved at tilføje butikkens varer og angive antal."
+    ],
+    [
+      "Kundens testnummer",
+      "Vi vælger {country} som kundens land. Studio genererer automatisk et testtelefonnummer for det land."
+    ],
+    [
+      "Opret en rabatkode",
+      "I butikkens administration opretter vi koden {coupon} med ti procent rabat og begrænser den til den valgte vare."
+    ],
+    [
+      "Rabat på en udvalgt vare",
+      "I indstillingerne for genoptagelse af køb vælger vi kun koden {coupon}. Den gælder for den udvalgte vare i kurven."
+    ],
+    [
+      "Den første WhatsApp-besked",
+      "Commerce Studio simulerer den første WhatsApp-besked, som kunden ville se på sin telefon efter godkendelse i Moda Interact. Kunden ser kurven og rabatkoden på sit eget sprog. Simuleringen sender ingen besked."
+    ]
+  ],
+  "de": [
+    [
+      "Gezielte Warenkorberinnerung",
+      "Ein deutscher {platform}-Shop möchte eine Kundin in {country} zurückgewinnen."
+    ],
+    [
+      "Wertvoller Warenkorb im Commerce Studio",
+      "In Commerce Studio erstellen wir einen wertvollen Testwarenkorb. Dazu fügen wir Produkte aus dem Shop hinzu und geben die Stückzahl ein."
+    ],
+    [
+      "Testnummer der Kundin",
+      "Wir wählen {country} als Land der Kundin. Studio erzeugt automatisch eine Testtelefonnummer für dieses Land."
+    ],
+    [
+      "Einen Gutschein im Shop anlegen",
+      "Im Shop lege ich für diesen Artikel einen Gutschein mit zehn Prozent Rabatt an."
+    ],
+    [
+      "Rabatt auf einen ausgewählten Artikel",
+      "In den Wiederherstellungseinstellungen wähle ich nur diesen Gutschein. Er gilt für den ausgewählten Artikel im Warenkorb."
+    ],
+    [
+      "Die erste WhatsApp-Nachricht",
+      "Commerce Studio simuliert die erste WhatsApp-Nachricht, die die Kundin nach der Freigabe in Moda Interact auf ihrem Handy sehen würde. In der Erinnerung sieht die Kundin den Warenkorb und den Rabattcode in ihrer Sprache. Die Simulation verschickt keine WhatsApp-Nachricht."
+    ]
+  ],
+  "en": [
+    [
+      "Targeted checkout recovery",
+      "A {platform} store wants to win back a shopper in {country}."
+    ],
+    [
+      "Build a high-value test basket",
+      "In Commerce Studio, we build a high-value test basket. We add products from the store and set the quantities."
+    ],
+    [
+      "Select the shopper’s country",
+      "We select {country} as the shopper’s country. Studio automatically generates a test phone number for that country."
+    ],
+    [
+      "Create a product discount",
+      "In the store admin, create the code {coupon} for ten percent off and restrict it to the selected product."
+    ],
+    [
+      "A discount for a selected product",
+      "In Recovery Settings, we select only {coupon}. It applies to the eligible product in the basket."
+    ],
+    [
+      "The first WhatsApp reminder",
+      "Commerce Studio previews the first WhatsApp message the shopper would see on their phone after you approve the checkout in Moda Interact. The preview shows the basket and discount code in the shopper’s language. The simulation sends no WhatsApp message."
+    ]
+  ],
+  "es": [
+    [
+      "Recuperación de carritos con ofertas específicas",
+      "Una tienda de {platform} quiere recuperar una compra de un cliente en {country}."
+    ],
+    [
+      "Crea un carrito de prueba de alto valor",
+      "En Commerce Studio creamos un carrito de prueba de alto valor. Añadimos productos de la tienda e indicamos las cantidades."
+    ],
+    [
+      "Número de prueba del cliente",
+      "Seleccionamos {country} como país del cliente. Studio genera automáticamente un número de teléfono de prueba de ese país."
+    ],
+    [
+      "Crea un código de descuento",
+      "En la administración de la tienda creamos el código {coupon} con un diez por ciento de descuento y lo limitamos al producto elegido."
+    ],
+    [
+      "Descuento para un producto concreto",
+      "En los ajustes de recuperación seleccionamos únicamente {coupon}. El código se aplica al producto seleccionado del carrito."
+    ],
+    [
+      "El primer recordatorio de WhatsApp",
+      "Commerce Studio simula el primer mensaje de WhatsApp que el cliente vería en su teléfono después de aprobar el carrito en Moda Interact. La vista previa muestra el carrito y el código en el idioma del cliente. La simulación no envía ningún mensaje."
+    ]
+  ],
+  "fi": [
+    [
+      "Kohdennettu ostoskorimuistutus",
+      "{platform}-kauppa haluaa tavoittaa asiakkaan, jonka maa on {country}."
+    ],
+    [
+      "Arvokkaan testiostoskorin luominen",
+      "Luomme Commerce Studiossa arvokkaan testiostoskorin lisäämällä kaupan tuotteita ja määrittämällä niiden määrät."
+    ],
+    [
+      "Asiakkaan testinumero",
+      "Tässä esimerkissä asiakkaan maa on {country}. Kun valitsemme sen, Studio luo automaattisesti kyseisen maan testipuhelinnumeron."
+    ],
+    [
+      "Luo alennuskoodi",
+      "Luomme kaupan hallinnassa koodin {coupon}, joka antaa kymmenen prosentin alennuksen valitusta tuotteesta."
+    ],
+    [
+      "Alennus valitulle tuotteelle",
+      "Valitsemme palautusasetuksissa vain koodin {coupon}. Se koskee korissa olevaa valittua tuotetta."
+    ],
+    [
+      "Ensimmäinen WhatsApp-muistutus",
+      "Commerce Studio simuloi ensimmäisen WhatsApp-viestin, jonka asiakas näkisi puhelimellaan, kun ostoskori hyväksytään Moda Interactissa. Esikatselu näyttää ostoskorin ja alennuskoodin asiakkaan kielellä. Simulaatio ei lähetä viestiä."
+    ]
+  ],
+  "fr": [
+    [
+      "Relance ciblée de panier",
+      "Une boutique {platform} souhaite relancer un client dans le pays suivant : {country}."
+    ],
+    [
+      "Créez un panier de test de valeur élevée",
+      "Dans Commerce Studio, nous créons un panier de test de valeur élevée. Nous ajoutons les produits de la boutique et indiquons les quantités."
+    ],
+    [
+      "Numéro de test du client",
+      "Nous choisissons le pays du client, ici {country}. Studio génère automatiquement un numéro de téléphone de test pour ce pays."
+    ],
+    [
+      "Créez un code de réduction",
+      "Dans l’administration de la boutique, nous créons le code {coupon} avec une remise de dix pour cent sur le produit choisi."
+    ],
+    [
+      "Une remise sur un produit précis",
+      "Dans les paramètres de relance, nous sélectionnons uniquement le code {coupon}. Il s’applique au produit concerné dans le panier."
+    ],
+    [
+      "Le premier rappel WhatsApp",
+      "Commerce Studio simule le premier message WhatsApp que le client verrait sur son téléphone après l’approbation du panier dans Moda Interact. L’aperçu affiche le panier et le code de réduction dans la langue du client. La simulation n’envoie aucun message."
+    ]
+  ],
+  "it": [
+    [
+      "Recupero mirato del carrello",
+      "Un negozio {platform} vuole ricontattare un cliente in {country}."
+    ],
+    [
+      "Crea un carrello di prova di alto valore",
+      "In Commerce Studio creiamo un carrello di prova di alto valore. Aggiungiamo i prodotti del negozio e impostiamo le quantità."
+    ],
+    [
+      "Numero di prova del cliente",
+      "Selezioniamo {country} come paese del cliente. Studio genera automaticamente un numero di telefono di prova per quel paese."
+    ],
+    [
+      "Crea un codice sconto",
+      "Nel pannello del negozio creiamo il codice {coupon} per uno sconto del dieci per cento sul prodotto scelto."
+    ],
+    [
+      "Uno sconto per un prodotto specifico",
+      "Nelle impostazioni di recupero selezioniamo soltanto il codice {coupon}. Si applica al prodotto selezionato nel carrello."
+    ],
+    [
+      "Il primo promemoria WhatsApp",
+      "Commerce Studio simula il primo messaggio WhatsApp che il cliente vedrebbe sul suo telefono dopo l’approvazione del carrello in Moda Interact. L’anteprima mostra il carrello e il codice sconto nella lingua del cliente. La simulazione non invia alcun messaggio."
+    ]
+  ],
+  "ja": [
+    [
+      "対象商品を絞ったカートリマインダー",
+      "{platform}のストアから、{country}にいるお客様にアプローチします。"
+    ],
+    [
+      "高額なテスト用カートの作成",
+      "Commerce Studioでストアの商品を追加し、数量を指定して、高額なテスト用カートを作成します。"
+    ],
+    [
+      "お客様のテスト用電話番号",
+      "お客様の国を選びます。今回は{country}です。Studioがその国のテスト用電話番号を自動で生成します。"
+    ],
+    [
+      "割引コードの作成",
+      "ストアの管理画面で、選択した商品だけに使える十パーセント割引のコード{coupon}を作成します。"
+    ],
+    [
+      "対象商品に使える割引",
+      "カート復旧の設定では、コード{coupon}だけを選びます。このコードはカート内の対象商品に適用されます。"
+    ],
+    [
+      "最初のWhatsAppメッセージ",
+      "Commerce Studioで、Moda Interactでの承認後にお客様のスマートフォンに表示される最初のWhatsAppメッセージをシミュレーションします。 プレビューでは、お客様の言語でカートと割引コードを確認できます。シミュレーションではメッセージは送信されません。"
+    ]
+  ],
+  "ko": [
+    [
+      "상품을 지정한 장바구니 리마인더",
+      "{platform} 스토어에서 {country}의 고객에게 다시 연락합니다."
+    ],
+    [
+      "금액이 큰 테스트 장바구니 만들기",
+      "Commerce Studio에서 스토어 상품을 추가하고 수량을 설정해 금액이 큰 테스트 장바구니를 만듭니다."
+    ],
+    [
+      "고객의 테스트 전화번호",
+      "고객의 국가를 선택합니다. 이 예에서는 {country}입니다. Studio가 해당 국가의 테스트 전화번호를 자동으로 생성합니다."
+    ],
+    [
+      "할인 코드 만들기",
+      "스토어 관리자에서 지정 상품에만 적용되는 10퍼센트 할인 코드 {coupon}을 만듭니다."
+    ],
+    [
+      "선택한 상품에 적용되는 할인",
+      "복구 설정에서는 {coupon} 코드만 선택합니다. 이 코드는 장바구니에 담긴 지정 상품에 적용됩니다."
+    ],
+    [
+      "첫 WhatsApp 리마인더",
+      "Commerce Studio는 Moda Interact에서 장바구니를 승인한 뒤 고객의 휴대폰에 표시될 첫 WhatsApp 메시지를 시뮬레이션합니다. 미리보기에서 장바구니와 할인 코드를 고객의 언어로 확인할 수 있습니다. 시뮬레이션은 메시지를 전송하지 않습니다."
+    ]
+  ],
+  "nb": [
+    [
+      "Målrettet handlekurvpåminnelse",
+      "En {platform}-butikk vil nå en kunde i {country}."
+    ],
+    [
+      "Lag en testkurv med høy verdi",
+      "I Commerce Studio lager vi en testkurv med høy verdi. Vi legger til varer fra butikken og velger antall."
+    ],
+    [
+      "Kundens testnummer",
+      "Vi velger {country} som kundens land. Studio genererer automatisk et testtelefonnummer for det landet."
+    ],
+    [
+      "Opprett en rabattkode",
+      "I butikkadministrasjonen oppretter vi koden {coupon} med ti prosent rabatt på den valgte varen."
+    ],
+    [
+      "Rabatt på en utvalgt vare",
+      "I innstillingene for gjenopptakelse av kjøpet velger vi bare koden {coupon}. Den gjelder for den utvalgte varen i kurven."
+    ],
+    [
+      "Den første WhatsApp-påminnelsen",
+      "Commerce Studio simulerer den første WhatsApp-meldingen kunden ville se på telefonen etter godkjenning i Moda Interact. Forhåndsvisningen viser handlekurven og rabattkoden på kundens språk. Simuleringen sender ingen melding."
+    ]
+  ],
+  "nl": [
+    [
+      "Gerichte winkelwagenherinnering",
+      "Een {platform}-winkel wil een klant in {country} terugwinnen."
+    ],
+    [
+      "Maak een testwinkelwagen met een hoog bedrag",
+      "In Commerce Studio maken we een testwinkelwagen met een hoog bedrag. We voegen winkelproducten toe en stellen de aantallen in."
+    ],
+    [
+      "Testnummer van de klant",
+      "We kiezen {country} als land van de klant. Studio genereert automatisch een testtelefoonnummer voor dat land."
+    ],
+    [
+      "Maak een kortingscode",
+      "In het winkelbeheer maken we de code {coupon} met tien procent korting voor het geselecteerde product."
+    ],
+    [
+      "Korting voor een geselecteerd product",
+      "In de herstelinstellingen kiezen we alleen de code {coupon}. Die geldt voor het geselecteerde product in de winkelwagen."
+    ],
+    [
+      "De eerste WhatsApp-herinnering",
+      "Commerce Studio simuleert het eerste WhatsApp-bericht dat de klant na goedkeuring in Moda Interact op zijn telefoon zou zien. Het voorbeeld toont de winkelwagen en de kortingscode in de taal van de klant. De simulatie verstuurt geen bericht."
+    ]
+  ],
+  "pl": [
+    [
+      "Spersonalizowane przypomnienie o koszyku",
+      "Sklep na platformie {platform} chce dotrzeć do klienta w kraju {country}."
+    ],
+    [
+      "Utwórz koszyk testowy o dużej wartości",
+      "W Commerce Studio tworzymy koszyk testowy o dużej wartości. Dodajemy produkty ze sklepu i ustawiamy ich ilości."
+    ],
+    [
+      "Numer testowy klienta",
+      "Jako kraj klienta wybieramy {country}. Studio automatycznie generuje numer telefonu testowego dla tego kraju."
+    ],
+    [
+      "Utwórz kod rabatowy",
+      "W panelu sklepu tworzymy kod {coupon}, który daje dziesięć procent rabatu na wybrany produkt."
+    ],
+    [
+      "Rabat na wybrany produkt",
+      "W ustawieniach odzyskiwania wybieramy tylko kod {coupon}. Dotyczy on wybranego produktu w koszyku."
+    ],
+    [
+      "Pierwsze przypomnienie na WhatsAppie",
+      "Commerce Studio symuluje pierwszą wiadomość WhatsApp, którą klient zobaczyłby na telefonie po zatwierdzeniu koszyka w Moda Interact. Podgląd pokazuje koszyk i kod rabatowy w języku klienta. Symulacja nie wysyła wiadomości."
+    ]
+  ],
+  "pt-BR": [
+    [
+      "Lembrete direcionado de carrinho",
+      "Uma loja na {platform} quer recuperar a compra de um cliente em {country}."
+    ],
+    [
+      "Monte um carrinho de teste de alto valor",
+      "No Commerce Studio, montamos um carrinho de teste de alto valor. Adicionamos os produtos da loja e definimos as quantidades."
+    ],
+    [
+      "Número de teste do cliente",
+      "Selecionamos {country} como o país do cliente. O Studio gera automaticamente um número de telefone de teste desse país."
+    ],
+    [
+      "Crie um cupom de desconto",
+      "No painel da loja, criamos o cupom {coupon} com dez por cento de desconto e o limitamos ao produto selecionado."
+    ],
+    [
+      "Desconto em um produto específico",
+      "Nas configurações de recuperação, selecionamos apenas o cupom {coupon}. Ele vale para o produto selecionado no carrinho."
+    ],
+    [
+      "O primeiro lembrete no WhatsApp",
+      "O Commerce Studio simula a primeira mensagem do WhatsApp que o cliente veria no celular após a aprovação do carrinho no Moda Interact. A prévia mostra o carrinho e o cupom no idioma do cliente. A simulação não envia nenhuma mensagem."
+    ]
+  ],
+  "pt-PT": [
+    [
+      "Lembrete direcionado de carrinho",
+      "Uma loja na {platform} quer recuperar a compra de um cliente no seguinte país: {country}."
+    ],
+    [
+      "Crie um carrinho de teste de valor elevado",
+      "No Commerce Studio, criamos um carrinho de teste de valor elevado. Adicionamos os produtos da loja e definimos as quantidades."
+    ],
+    [
+      "Número de teste do cliente",
+      "Selecionamos {country} como país do cliente. O Studio gera automaticamente um número de telefone de teste desse país."
+    ],
+    [
+      "Crie um código de desconto",
+      "Na administração da loja, criamos o código {coupon} com dez por cento de desconto e limitamo-lo ao produto selecionado."
+    ],
+    [
+      "Desconto num produto específico",
+      "Nas definições de recuperação, selecionamos apenas o código {coupon}. O código é válido para o produto selecionado no carrinho."
+    ],
+    [
+      "O primeiro lembrete no WhatsApp",
+      "O Commerce Studio simula a primeira mensagem de WhatsApp que o cliente veria no telemóvel após a aprovação do carrinho no Moda Interact. A pré-visualização mostra o carrinho e o código de desconto no idioma do cliente. A simulação não envia nenhuma mensagem."
+    ]
+  ],
+  "sv": [
+    [
+      "Riktad varukorgspåminnelse",
+      "En {platform}-butik vill nå en kund i {country}."
+    ],
+    [
+      "Skapa en testvarukorg med högt värde",
+      "I Commerce Studio skapar vi en testvarukorg med högt värde. Vi lägger till butikens produkter och anger antal."
+    ],
+    [
+      "Kundens testnummer",
+      "Vi väljer {country} som kundens land. Studio skapar automatiskt ett testtelefonnummer för det landet."
+    ],
+    [
+      "Skapa en rabattkod",
+      "I butikens admin skapar vi koden {coupon} med tio procents rabatt på den utvalda varan."
+    ],
+    [
+      "Rabatt på en utvald produkt",
+      "I inställningarna för återställning väljer vi bara koden {coupon}. Den gäller den utvalda varan i kundens varukorg."
+    ],
+    [
+      "Den första WhatsApp-påminnelsen",
+      "Commerce Studio simulerar det första WhatsApp-meddelandet kunden skulle se på sin telefon efter godkännande i Moda Interact. Förhandsvisningen visar varukorgen och rabattkoden på kundens språk. Simuleringen skickar inget meddelande."
+    ]
+  ],
+  "th": [
+    [
+      "ข้อความเตือนตะกร้าพร้อมส่วนลดเฉพาะสินค้า",
+      "ร้านค้าบน {platform} ต้องการติดต่อผู้ซื้อใน{country}อีกครั้ง"
+    ],
+    [
+      "สร้างตะกร้าทดสอบมูลค่าสูง",
+      "เราสร้างตะกร้าทดสอบมูลค่าสูงใน Commerce Studio โดยเพิ่มสินค้าจากร้านและระบุจำนวน"
+    ],
+    [
+      "หมายเลขทดสอบของผู้ซื้อ",
+      "เราเลือก{country}เป็นประเทศของผู้ซื้อ จากนั้น Studio จะสร้างหมายเลขโทรศัพท์ทดสอบสำหรับประเทศนั้นโดยอัตโนมัติ"
+    ],
+    [
+      "สร้างรหัสส่วนลด",
+      "ในหน้าผู้ดูแลร้าน เราสร้างรหัส {coupon} ให้ส่วนลดสิบเปอร์เซ็นต์เฉพาะสินค้าที่เลือก"
+    ],
+    [
+      "ส่วนลดสำหรับสินค้าที่เลือก",
+      "ในการตั้งค่ากู้คืนการซื้อ เราเลือกเฉพาะรหัส {coupon} ซึ่งใช้ได้กับสินค้าที่เลือกในตะกร้า"
+    ],
+    [
+      "ข้อความเตือนแรกบน WhatsApp",
+      "Commerce Studio จำลองข้อความ WhatsApp แรกที่ผู้ซื้อจะเห็นบนโทรศัพท์หลังจากอนุมัติตะกร้าใน Moda Interact ตัวอย่างจะแสดงตะกร้าและรหัสส่วนลดในภาษาของผู้ซื้อ การจำลองจะไม่ส่งข้อความจริง"
+    ]
+  ],
+  "tr": [
+    [
+      "Hedefli sepet hatırlatması",
+      "Bir {platform} mağazası, ülkesi {country} olan müşterisine yeniden ulaşmak istiyor."
+    ],
+    [
+      "Yüksek tutarlı bir test sepeti oluşturun",
+      "Commerce Studio’da mağazanın ürünlerini ekleyip adetlerini belirleyerek yüksek tutarlı bir test sepeti oluşturuyoruz."
+    ],
+    [
+      "Müşterinin test numarası",
+      "Bu örnekte müşterinin ülkesi {country}. Bu ülkeyi seçtiğimizde Studio otomatik olarak bir test telefon numarası oluşturuyor."
+    ],
+    [
+      "İndirim kodu oluşturun",
+      "Mağaza yönetiminde {coupon} kodunu oluşturuyor ve yüzde on indirimi seçili ürünle sınırlıyoruz."
+    ],
+    [
+      "Seçili ürüne özel indirim",
+      "Kurtarma ayarlarında yalnızca {coupon} kodunu seçiyoruz. Bu kod sepetteki seçili ürün için geçerli."
+    ],
+    [
+      "İlk WhatsApp hatırlatması",
+      "Commerce Studio, sepet Moda Interact’ta onaylandıktan sonra müşterinin telefonunda göreceği ilk WhatsApp mesajını simüle eder. Ön izlemede sepet ve indirim kodu müşterinin dilinde gösterilir. Simülasyon hiçbir mesaj göndermez."
+    ]
+  ],
+  "zh-Hans": [
+    [
+      "定向购物车提醒",
+      "一家 {platform} 网店希望挽回来自{country}的顾客。"
+    ],
+    [
+      "创建高价值测试购物车",
+      "我们在 Commerce Studio 中添加店铺商品并设置数量，创建一个高价值的测试购物车。"
+    ],
+    [
+      "顾客的测试号码",
+      "我们将顾客所在的国家或地区选为{country}。Studio 会自动生成该国家或地区的测试电话号码。"
+    ],
+    [
+      "创建优惠码",
+      "我们在网店后台创建优惠码 {coupon}，并将九折优惠限定在指定商品上。"
+    ],
+    [
+      "指定商品专享折扣",
+      "在购物车挽回设置中，我们只选择优惠码 {coupon}。它适用于购物车中的指定商品。"
+    ],
+    [
+      "第一条 WhatsApp 提醒",
+      "Commerce Studio 模拟在 Moda Interact 中审核通过后，顾客会在手机上看到的第一条 WhatsApp 消息。 预览以顾客的语言显示购物车和优惠码。模拟过程不会发送任何消息。"
+    ]
+  ],
+  "zh-Hant": [
+    [
+      "指定商品的購物車提醒",
+      "一家 {platform} 網店希望挽回來自{country}的顧客。"
+    ],
+    [
+      "建立高價值測試購物車",
+      "我們在 Commerce Studio 新增商店商品並設定數量，建立高價值的測試購物車。"
+    ],
+    [
+      "顧客的測試號碼",
+      "我們將顧客所在的國家或地區選為{country}。Studio 會自動產生該國家或地區的測試電話號碼。"
+    ],
+    [
+      "建立優惠碼",
+      "我們在網店後台建立優惠碼 {coupon}，並將九折優惠限定於指定商品。"
+    ],
+    [
+      "指定商品專屬折扣",
+      "在購物車挽回設定中，我們只選擇優惠碼 {coupon}。它適用於購物車中的指定商品。"
+    ],
+    [
+      "第一則 WhatsApp 提醒",
+      "Commerce Studio 模擬在 Moda Interact 中核准後，顧客會在手機上看到的第一則 WhatsApp 訊息。 預覽會以顧客的語言顯示購物車和優惠碼。模擬過程不會傳送任何訊息。"
+    ]
+  ]
+}

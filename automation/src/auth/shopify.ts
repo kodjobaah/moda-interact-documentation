@@ -1,34 +1,39 @@
-import type { Page } from "playwright";
-import {
-  maybeClick,
-  maybeFillCredential,
-  saveInteractiveAuthState,
-} from "./common.js";
+import { saveInteractiveAuthState } from './common.js';
 
-async function assistShopifyLogin(page: Page): Promise<void> {
-  // 🛡️ Remove the credential mocks that are breaking Shopify's internal JS state
-  // We want the browser to act 100% natural.
+export const SHOPIFY_CHROME_PROFILE_PATH = 'playwright/.auth/shopify-chrome-profile';
 
-  console.log("Opening Shopify Login...");
-
-  // 🎯 UPDATED SELECTOR: Automatically matches when you successfully reach
-  // EITHER your store admin panel OR your partner developer dashboard layout
-  await page.waitForURL(/(admin\.shopify\.com|dev\.shopify\.com)/, {
-    timeout: 300000,
-  });
-
-  console.log("🎉 Dashboard detected! Handing control back to terminal.");
+export function isShopifyConnectionError(error: unknown): boolean {
+  return error instanceof Error &&
+    /\bnet::ERR_(?:ADDRESS_UNREACHABLE|INTERNET_DISCONNECTED|NETWORK_CHANGED|CONNECTION_RESET|CONNECTION_TIMED_OUT|TIMED_OUT|NAME_NOT_RESOLVED)\b/.test(error.message);
 }
 
-export async function authenticateShopify(): Promise<void> {
-  const startUrl = process.env.SHOPIFY_DEV_DASHBOARD_URL;
-  if (!startUrl) throw new Error("SHOPIFY_DEV_DASHBOARD_URL is required.");
+export function isShopifyRecordingStorageHost(hostname: string): boolean {
+  return ['shopify.com', 'myshopify.com', 'modainteract.com'].some(
+    (domain) => hostname === domain || hostname.endsWith(`.${domain}`),
+  );
+}
 
+export async function authenticateShopify(
+  startUrl = process.env.SHOPIFY_DEV_DASHBOARD_URL,
+  storageStatePath = process.env.SHOPIFY_STORAGE_STATE_PATH ?? 'playwright/.auth/shopify.json',
+): Promise<void> {
+  if (!startUrl) throw new Error('SHOPIFY_DEV_DASHBOARD_URL is required.');
+
+  const target = new URL(startUrl);
+  const admin = /^https:\/\/(admin|dev)\.shopify\.com$/;
+  if (!admin.test(target.origin)) {
+    throw new Error('Shopify authentication requires a Shopify Admin or developer dashboard URL.');
+  }
   await saveInteractiveAuthState({
-    name: "Shopify",
-    startUrl,
-    storageStatePath:
-      process.env.SHOPIFY_STORAGE_STATE_PATH ?? "playwright/.auth/shopify.json",
-    assist: assistShopifyLogin,
+    name: 'Shopify',
+    startUrl: target.href,
+    storageStatePath,
+    chromeProfilePath: SHOPIFY_CHROME_PROFILE_PATH,
+    storageHost: isShopifyRecordingStorageHost,
+    verify: async (page) => {
+      if (!admin.test(new URL(page.url()).origin)) {
+        throw new Error('Shopify sign-in is still pending. Finish verification before saving the recording session.');
+      }
+    },
   });
 }

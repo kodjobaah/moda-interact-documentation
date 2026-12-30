@@ -1,0 +1,933 @@
+{
+  "en": {
+    "wordPressLanguage": "en-GB",
+    "metadataLanguage": "eng",
+    "voice": "Daniel",
+    "replayLabel": "Replay · test store",
+    "restoreLabel": "Return to checkout",
+    "scenes": [
+      [
+        "Read access",
+        "WooCommerce shows that Moda Interact has read access. The merchant can confirm the connection before setting up checkout recovery."
+      ],
+      [
+        "Recovery settings",
+        "The merchant enables the WhatsApp consent checkbox and leaves automatic recovery off so they can decide which checkouts to contact."
+      ],
+      [
+        "Original basket",
+        "This is the saved demo basket. The WhatsApp checkbox starts unchecked. With consent, an abandoned checkout may become eligible for recovery."
+      ],
+      [
+        "Manual approval",
+        "This replay shows how a merchant selects a checkout in Awaiting approval. Approval allows only the first WhatsApp message. We’ll use the conversation already saved with this basket."
+      ],
+      [
+        "Recovery tabs",
+        "Recoveries lists checkouts with confirmed delivery. The other tabs show approvals, scheduled sends, checkout history and failed deliveries. Each checkout shows its latest cycle. Earlier cycles retain their own baskets, statuses and conversations."
+      ],
+      [
+        "WhatsApp history",
+        "This recovery shows the saved basket, the WhatsApp outreach and the shopper’s reply. The assistant can answer using the basket and suggest an eligible offer."
+      ],
+      [
+        "Human takeover",
+        "After the shopper replies, the merchant can choose Take Over and reply in the same WhatsApp conversation while the reply window is open. Resume AI returns control to the assistant."
+      ],
+      [
+        "Checkout link",
+        "The link in the saved WhatsApp message takes the shopper to the WooCommerce basket confirmation."
+      ],
+      [
+        "Restore confirmation",
+        "The shopper reviews the confirmation before replacing their current basket with the saved items."
+      ],
+      [
+        "Restored checkout",
+        "The original products and quantities are back at checkout. Any valid recovery coupon appears in the summary before the shopper proceeds to payment."
+      ]
+    ]
+  },
+  "es": {
+    "wordPressLanguage": "es-ES",
+    "metadataLanguage": "spa",
+    "voice": "Mónica",
+    "replayLabel": "Recreación · tienda de prueba",
+    "restoreLabel": "Volver al pago",
+    "scenes": [
+      [
+        "Acceso de lectura",
+        "WooCommerce confirma que Moda Interact tiene acceso de lectura. El comercio puede comprobar la conexión antes de configurar la recuperación."
+      ],
+      [
+        "Ajustes de recuperación",
+        "El comercio activa la casilla de consentimiento para WhatsApp y desactiva la recuperación automática para elegir qué carritos recuperar."
+      ],
+      [
+        "Cesta original",
+        "Esta es la cesta de demostración. La casilla aparece desmarcada. Si el cliente da su consentimiento y abandona la compra, la cesta puede recuperarse."
+      ],
+      [
+        "Aprobación manual",
+        "Esta recreación muestra cómo seleccionar una compra pendiente de aprobación. La aprobación autoriza el primer mensaje. Después abrimos la conversación guardada de esa cesta."
+      ],
+      [
+        "Vista de recuperaciones",
+        "La lista distingue entregas confirmadas, aprobaciones pendientes, envíos programados, historial y fallos de entrega. Cada compra muestra su ciclo más reciente. Los ciclos anteriores conservan su cesta, estado y conversación."
+      ],
+      [
+        "Conversación de WhatsApp",
+        "El registro muestra la cesta, el mensaje enviado y la respuesta del cliente. El asistente puede responder según los artículos y sugerir una oferta válida."
+      ],
+      [
+        "Intervención del comercio",
+        "Cuando el cliente responde, el comercio puede asumir el control y contestar en la misma conversación mientras esté abierta la ventana de respuesta. Después puede devolver el control a la IA."
+      ],
+      [
+        "Enlace al pago",
+        "El enlace del mensaje de WhatsApp lleva a la confirmación de la cesta en WooCommerce."
+      ],
+      [
+        "Confirmar la restauración",
+        "El cliente confirma si quiere sustituir la cesta actual por los artículos guardados."
+      ],
+      [
+        "Cesta restaurada",
+        "Los artículos y cantidades originales vuelven a aparecer antes del pago. Si corresponde un cupón válido, se muestra en el resumen."
+      ]
+    ]
+  },
+  "fr": {
+    "wordPressLanguage": "fr-FR",
+    "metadataLanguage": "fra",
+    "voice": "Thomas",
+    "replayLabel": "Reconstitution · boutique de test",
+    "restoreLabel": "Revenir au paiement",
+    "scenes": [
+      [
+        "Accès en lecture",
+        "WooCommerce confirme que Moda Interact dispose d’un accès en lecture. Le commerçant peut vérifier la connexion avant de configurer la récupération."
+      ],
+      [
+        "Réglages de récupération",
+        "Le commerçant active la case de consentement WhatsApp et désactive la récupération automatique pour choisir les paniers à relancer."
+      ],
+      [
+        "Panier initial",
+        "Voici le panier de démonstration. La case est décochée au départ. Si le client donne son accord puis quitte la boutique, le panier peut être récupéré."
+      ],
+      [
+        "Validation manuelle",
+        "Cette reconstitution montre comment sélectionner un panier en attente de validation. La validation autorise le premier message. Nous ouvrons ensuite la conversation déjà enregistrée."
+      ],
+      [
+        "Suivi des récupérations",
+        "Les onglets distinguent les messages livrés, les validations, les envois en attente, l’historique et les échecs. Chaque panier affiche son dernier cycle. Les cycles précédents gardent leurs articles, statuts et conversations."
+      ],
+      [
+        "Conversation WhatsApp",
+        "La fiche affiche le panier, le message WhatsApp et la réponse du client. L’assistant peut répondre à partir du panier et proposer une offre éligible."
+      ],
+      [
+        "Reprendre la conversation",
+        "Après la réponse du client, le commerçant peut prendre la main et répondre dans la même conversation tant que la fenêtre de réponse est ouverte. Il peut ensuite réactiver l’assistant."
+      ],
+      [
+        "Lien de retour",
+        "Le lien du message WhatsApp ouvre la confirmation du panier dans WooCommerce."
+      ],
+      [
+        "Confirmation du panier",
+        "Le client peut confirmer le remplacement de son panier actuel par les articles enregistrés."
+      ],
+      [
+        "Retour au paiement",
+        "Les mêmes articles et quantités s’affichent avant le paiement. Une remise valide, si elle s’applique, apparaît dans le récapitulatif."
+      ]
+    ]
+  },
+  "de": {
+    "wordPressLanguage": "de-DE",
+    "metadataLanguage": "deu",
+    "voice": "Anna",
+    "replayLabel": "Nachstellung · Testshop",
+    "restoreLabel": "Zurück zur Kasse",
+    "scenes": [
+      [
+        "Lesezugriff",
+        "WooCommerce zeigt, dass Moda Interact Lesezugriff hat. Der Händler kann die Verbindung vor der Einrichtung der Warenkorbwiederherstellung prüfen."
+      ],
+      [
+        "Einstellungen",
+        "Der Händler aktiviert die WhatsApp-Einwilligung und lässt die automatische Wiederherstellung ausgeschaltet. So entscheidet er selbst, welche Warenkörbe er kontaktieren möchte."
+      ],
+      [
+        "Ursprünglicher Warenkorb",
+        "Das ist der Demo-Warenkorb. Das Kästchen ist zunächst nicht aktiviert. Nach einer Einwilligung kann ein abgebrochener Einkauf für eine Erinnerung infrage kommen."
+      ],
+      [
+        "Manuelle Freigabe",
+        "Diese Nachstellung zeigt, wie der Händler einen Warenkorb zur Freigabe auswählt. Die Freigabe erlaubt die erste Nachricht. Danach öffnen wir den bereits gespeicherten Chat."
+      ],
+      [
+        "Wiederherstellungsübersicht",
+        "Die Registerkarten zeigen bestätigte Zustellungen, Freigaben, geplante Sendungen, den Verlauf und Zustellfehler. Pro Einkauf sehen wir den neuesten Zyklus. Frühere Zyklen behalten Warenkorb, Status und Chat."
+      ],
+      [
+        "WhatsApp-Verlauf",
+        "Hier stehen der Warenkorb, die WhatsApp-Nachricht und die Antwort des Kunden. Der Assistent kann anhand der Artikel antworten und ein passendes Angebot vorschlagen."
+      ],
+      [
+        "Chat übernehmen",
+        "Nach der Antwort des Kunden kann der Händler das Gespräch übernehmen und im offenen Antwortfenster im selben Chat antworten. Anschließend kann er die KI wieder aktivieren."
+      ],
+      [
+        "Link zur Kasse",
+        "Der Link aus der gespeicherten WhatsApp-Nachricht öffnet die Warenkorbbestätigung in WooCommerce."
+      ],
+      [
+        "Warenkorb bestätigen",
+        "Der Kunde bestätigt, ob die gespeicherten Artikel seinen aktuellen Warenkorb ersetzen sollen."
+      ],
+      [
+        "Wiederhergestellter Warenkorb",
+        "An der Kasse erscheinen dieselben Artikel und Mengen. Ein gültiger Gutschein wird gegebenenfalls in der Übersicht angezeigt."
+      ]
+    ]
+  },
+  "it": {
+    "wordPressLanguage": "it-IT",
+    "metadataLanguage": "ita",
+    "voice": "Alice",
+    "replayLabel": "Ricostruzione · negozio di prova",
+    "restoreLabel": "Torna al checkout",
+    "scenes": [
+      [
+        "Accesso in lettura",
+        "WooCommerce conferma l’accesso in lettura di Moda Interact. Il commerciante può verificare il collegamento prima di configurare il recupero."
+      ],
+      [
+        "Impostazioni di recupero",
+        "Il commerciante abilita la casella di consenso per WhatsApp e lascia disattivato il recupero automatico per scegliere quali carrelli recuperare."
+      ],
+      [
+        "Carrello originale",
+        "Questo è il carrello dimostrativo. La casella è inizialmente deselezionata. Con il consenso del cliente, un carrello abbandonato può essere recuperato."
+      ],
+      [
+        "Approvazione manuale",
+        "La ricostruzione mostra come selezionare un carrello in attesa di approvazione. L’approvazione autorizza il primo messaggio. Poi apriamo la conversazione salvata."
+      ],
+      [
+        "Panoramica dei recuperi",
+        "Le schede distinguono consegne confermate, approvazioni, invii in attesa, cronologia e consegne non riuscite. Ogni checkout mostra l’ultimo ciclo. I cicli precedenti conservano carrello, stato e chat."
+      ],
+      [
+        "Conversazione WhatsApp",
+        "Qui vediamo gli articoli, il messaggio WhatsApp e la risposta del cliente. L’assistente può rispondere in base agli articoli e suggerire un’offerta valida."
+      ],
+      [
+        "Intervento del commerciante",
+        "Dopo la risposta del cliente, il commerciante può prendere il controllo e rispondere nella stessa chat finché la finestra è aperta. Poi può riattivare l’assistente."
+      ],
+      [
+        "Link al checkout",
+        "Il link nel messaggio WhatsApp apre la conferma del carrello in WooCommerce."
+      ],
+      [
+        "Conferma di ripristino",
+        "Il cliente conferma se vuole sostituire il carrello attuale con gli articoli salvati."
+      ],
+      [
+        "Checkout ripristinato",
+        "Al checkout ritroviamo gli stessi articoli e le stesse quantità. Un eventuale coupon valido appare nel riepilogo."
+      ]
+    ]
+  },
+  "nl": {
+    "wordPressLanguage": "nl-NL",
+    "metadataLanguage": "nld",
+    "voice": "Xander",
+    "replayLabel": "Reconstructie · testwinkel",
+    "restoreLabel": "Terug naar afrekenen",
+    "scenes": [
+      [
+        "Leestoegang",
+        "WooCommerce toont dat Moda Interact leestoegang heeft. De winkelier kan de verbinding controleren voordat het herstel wordt ingesteld."
+      ],
+      [
+        "Herstelinstellingen",
+        "De winkelier schakelt het WhatsApp-toestemmingsvakje in en laat automatisch herstel uit. Zo kiest de winkelier zelf welke winkelwagens worden opgevolgd."
+      ],
+      [
+        "Oorspronkelijke winkelwagen",
+        "Dit is de demowinkelwagen. Het selectievakje staat eerst uit. Geeft de klant toestemming en haakt die af, dan kan de wagen voor herstel in aanmerking komen."
+      ],
+      [
+        "Handmatige goedkeuring",
+        "In deze reconstructie kiest de winkelier een checkout die op goedkeuring wacht. De goedkeuring geldt voor het eerste bericht. Daarna bekijken we het opgeslagen gesprek."
+      ],
+      [
+        "Hersteloverzicht",
+        "De tabbladen tonen bevestigde bezorging, goedkeuringen, geplande verzending, geschiedenis en bezorgfouten. Elke checkout toont de laatste cyclus. Eerdere cycli bewaren hun winkelwagen, status en gesprek."
+      ],
+      [
+        "WhatsApp-gesprek",
+        "Het overzicht toont de winkelwagen, het WhatsApp-bericht en het antwoord van de klant. De assistent kan op basis van de artikelen antwoorden en een geldige aanbieding voorstellen."
+      ],
+      [
+        "Gesprek overnemen",
+        "Na het antwoord van de klant kan de winkelier het gesprek overnemen en binnen het open antwoordvenster reageren. Daarna kan de assistent het gesprek weer overnemen."
+      ],
+      [
+        "Link naar afrekenen",
+        "De link in het opgeslagen WhatsApp-bericht opent de winkelwagenbevestiging van WooCommerce."
+      ],
+      [
+        "Herstel bevestigen",
+        "De klant bevestigt of de opgeslagen artikelen de huidige winkelwagen mogen vervangen."
+      ],
+      [
+        "Herstelde checkout",
+        "Dezelfde artikelen en aantallen zijn terug bij het afrekenen. Een geldige kortingsbon verschijnt zo nodig in het overzicht."
+      ]
+    ]
+  },
+  "sv": {
+    "wordPressLanguage": "sv-SE",
+    "metadataLanguage": "swe",
+    "voice": "Alva",
+    "replayLabel": "Rekonstruktion · testbutik",
+    "restoreLabel": "Tillbaka till kassan",
+    "scenes": [
+      [
+        "Läsåtkomst",
+        "WooCommerce visar att Moda Interact har läsåtkomst. Handlaren kan kontrollera anslutningen innan återställning ställs in."
+      ],
+      [
+        "Inställningar för återställning",
+        "Handlaren aktiverar kryssrutan för samtycke till WhatsApp och låter automatisk återställning vara avstängd för att själv välja vilka varukorgar som ska följas upp."
+      ],
+      [
+        "Ursprunglig varukorg",
+        "Det här är testvarukorgen. Kryssrutan är från början avmarkerad. Om kunden samtycker och lämnar kassan kan varukorgen bli aktuell för återställning."
+      ],
+      [
+        "Manuellt godkännande",
+        "Rekonstruktionen visar hur handlaren väljer en varukorg som väntar på godkännande. Godkännandet gäller det första meddelandet. Sedan öppnar vi den sparade konversationen."
+      ],
+      [
+        "Översikt över återställningar",
+        "Flikarna visar bekräftade leveranser, godkännanden, planerade utskick, historik och leveransfel. Varje checkout visar den senaste cykeln. Tidigare cykler sparar sin varukorg, sin status och sin konversation."
+      ],
+      [
+        "WhatsApp-konversation",
+        "Här ser vi varukorgen, WhatsApp-meddelandet och kundens svar. Assistenten kan svara utifrån varorna och föreslå ett giltigt erbjudande."
+      ],
+      [
+        "Ta över konversationen",
+        "När kunden har svarat kan handlaren ta över och svara i samma konversation medan svarsfönstret är öppet. Därefter kan assistenten ta över igen."
+      ],
+      [
+        "Länk till kassan",
+        "Länken i det sparade WhatsApp-meddelandet öppnar bekräftelsen i WooCommerce."
+      ],
+      [
+        "Bekräfta återställning",
+        "Kunden bekräftar om den nuvarande varukorgen ska ersättas av de sparade varorna."
+      ],
+      [
+        "Återställd kassa",
+        "Samma varor och antal visas i kassan. En giltig rabattkod visas i sammanställningen om den gäller."
+      ]
+    ]
+  },
+  "nb": {
+    "wordPressLanguage": "nb-NO",
+    "metadataLanguage": "nob",
+    "voice": "Nora",
+    "replayLabel": "Rekonstruksjon · testbutikk",
+    "restoreLabel": "Tilbake til kassen",
+    "scenes": [
+      [
+        "Lesetilgang",
+        "WooCommerce viser at Moda Interact har lesetilgang. Butikkeieren kan kontrollere tilkoblingen før gjenoppretting settes opp."
+      ],
+      [
+        "Innstillinger for gjenoppretting",
+        "Butikkeieren aktiverer samtykkeboksen for WhatsApp og lar automatisk gjenoppretting være av for å velge hvilke handlekurver som skal følges opp."
+      ],
+      [
+        "Opprinnelig handlekurv",
+        "Dette er handlekurven i demonstrasjonen. Boksen er ikke avkrysset ved start. Hvis kunden samtykker og forlater kassen, kan handlekurven bli aktuell for gjenoppretting."
+      ],
+      [
+        "Manuell godkjenning",
+        "Denne rekonstruksjonen viser hvordan butikkeieren velger en handlekurv som venter på godkjenning. Godkjenningen gjelder den første meldingen. Deretter åpner vi den lagrede samtalen."
+      ],
+      [
+        "Oversikt over gjenoppretting",
+        "Fanene viser bekreftede leveringer, godkjenninger, planlagte utsendinger, historikk og leveringsfeil. Hver checkout viser den nyeste syklusen. Tidligere sykluser beholder handlekurv, status og samtale."
+      ],
+      [
+        "WhatsApp-samtale",
+        "Her ser vi handlekurven, WhatsApp-meldingen og kundens svar. Assistenten kan svare ut fra varene og foreslå et gyldig tilbud."
+      ],
+      [
+        "Overta samtalen",
+        "Etter at kunden har svart, kan butikkeieren overta og svare i samme samtale så lenge svarvinduet er åpent. Deretter kan assistenten overta igjen."
+      ],
+      [
+        "Lenken tilbake til kassen",
+        "Lenken i den lagrede WhatsApp-meldingen åpner handlekurvbekreftelsen i WooCommerce."
+      ],
+      [
+        "Bekreft gjenoppretting",
+        "Kunden bekrefter om de lagrede varene skal erstatte den nåværende handlekurven."
+      ],
+      [
+        "Gjenopprettet kasse",
+        "De samme varene og antallene vises i kassen. En eventuell gyldig rabattkode vises i oversikten."
+      ]
+    ]
+  },
+  "da": {
+    "wordPressLanguage": "da-DK",
+    "metadataLanguage": "dan",
+    "voice": "Sara",
+    "replayLabel": "Rekonstruktion · testbutik",
+    "restoreLabel": "Tilbage til kassen",
+    "scenes": [
+      [
+        "Læseadgang",
+        "WooCommerce viser, at Moda Interact har læseadgang. Butikken kan kontrollere forbindelsen, før gendannelse konfigureres."
+      ],
+      [
+        "Indstillinger for gendannelse",
+        "Butikken aktiverer samtykkefeltet til WhatsApp og lader automatisk gendannelse være slået fra for selv at vælge, hvilke kurve der skal følges op på."
+      ],
+      [
+        "Den oprindelige kurv",
+        "Dette er demokurven. Feltet er ikke markeret fra start. Hvis kunden giver samtykke og forlader kassen, kan kurven blive gendannet."
+      ],
+      [
+        "Manuel godkendelse",
+        "Rekonstruktionen viser, hvordan butikken vælger en kurv, der afventer godkendelse. Godkendelsen gælder den første besked. Derefter åbner vi den gemte samtale."
+      ],
+      [
+        "Oversigt over gendannelse",
+        "Fanerne viser bekræftede leveringer, godkendelser, planlagte afsendelser, historik og leveringsfejl. Hver checkout viser seneste cyklus. Tidligere cyklusser beholder kurv, status og samtale."
+      ],
+      [
+        "WhatsApp-samtalen",
+        "Her ser vi kurven, WhatsApp-beskeden og kundens svar. Assistenten kan svare ud fra varerne og foreslå et gyldigt tilbud."
+      ],
+      [
+        "Overtag samtalen",
+        "Når kunden har svaret, kan butikken overtage og svare i samme samtale, mens svarvinduet er åbent. Derefter kan assistenten overtage igen."
+      ],
+      [
+        "Link til kassen",
+        "Linket i den gemte WhatsApp-besked åbner kurvbekræftelsen i WooCommerce."
+      ],
+      [
+        "Bekræft gendannelse",
+        "Kunden bekræfter, om de gemte varer skal erstatte den nuværende kurv."
+      ],
+      [
+        "Gendannet checkout",
+        "De samme varer og antal vises i kassen. En eventuel gyldig rabatkode fremgår af oversigten."
+      ]
+    ]
+  },
+  "fi": {
+    "wordPressLanguage": "fi",
+    "metadataLanguage": "fin",
+    "voice": "Satu",
+    "replayLabel": "Havainnollistus · testikauppa",
+    "restoreLabel": "Takaisin kassalle",
+    "scenes": [
+      [
+        "Lukuoikeus",
+        "WooCommerce näyttää, että Moda Interactilla on lukuoikeus. Kauppias voi tarkistaa yhteyden ennen palautuksen määrittämistä."
+      ],
+      [
+        "Palautusasetukset",
+        "Kauppias ottaa WhatsApp-suostumusruudun käyttöön ja jättää automaattisen palautuksen pois päältä voidakseen valita, mitä ostoskoreja seurataan."
+      ],
+      [
+        "Alkuperäinen ostoskori",
+        "Tämä on esimerkkikori. Suostumusruutu on aluksi tyhjä. Jos asiakas antaa luvan ja jättää ostoksen kesken, korin voi palauttaa."
+      ],
+      [
+        "Manuaalinen hyväksyntä",
+        "Tässä havainnollistuksessa kauppias valitsee hyväksyntää odottavan korin. Hyväksyntä koskee ensimmäistä viestiä. Seuraavaksi avaamme tallennetun keskustelun."
+      ],
+      [
+        "Palautusten näkymä",
+        "Välilehdet näyttävät vahvistetut toimitukset, hyväksyttävät ostokset, odottavat lähetykset, historian ja toimitusvirheet. Kukin ostos näyttää uusimman kierroksen. Aiemmilla kierroksilla on oma kori, tila ja keskustelu."
+      ],
+      [
+        "WhatsApp-keskustelu",
+        "Tietueessa näkyvät ostoskori, WhatsApp-viesti ja asiakkaan vastaus. Avustaja voi vastata tuotteiden perusteella ja ehdottaa sopivaa tarjousta."
+      ],
+      [
+        "Keskustelun ottaminen haltuun",
+        "Asiakkaan vastattua kauppias voi ottaa keskustelun haltuun ja vastata samaan keskusteluun vastausajan kuluessa. Sen jälkeen hallinnan voi palauttaa avustajalle."
+      ],
+      [
+        "Linkki kassalle",
+        "Tallennetun WhatsApp-viestin linkki avaa WooCommercen ostoskorin vahvistuksen."
+      ],
+      [
+        "Palautuksen vahvistus",
+        "Asiakas vahvistaa, haluaako hän korvata nykyisen ostoskorin tallennetuilla tuotteilla."
+      ],
+      [
+        "Palautettu ostoskori",
+        "Samat tuotteet ja määrät näkyvät taas kassalla. Voimassa oleva alennuskuponki näkyy yhteenvedossa, jos sitä sovelletaan."
+      ]
+    ]
+  },
+  "cs": {
+    "wordPressLanguage": "cs-CZ",
+    "metadataLanguage": "ces",
+    "voice": "Zuzana",
+    "replayLabel": "Rekonstrukce · testovací obchod",
+    "restoreLabel": "Zpět k pokladně",
+    "scenes": [
+      [
+        "Přístup pro čtení",
+        "WooCommerce potvrzuje, že Moda Interact má přístup pro čtení. Obchodník může před nastavením obnovení košíků zkontrolovat připojení."
+      ],
+      [
+        "Nastavení obnovení",
+        "Obchodník zapne políčko se souhlasem pro WhatsApp a nechá automatické obnovení vypnuté, aby mohl vybrat košíky k oslovení."
+      ],
+      [
+        "Původní košík",
+        "Toto je ukázkový košík. Políčko je zpočátku nezaškrtnuté. Pokud zákazník souhlasí a opustí pokladnu, jeho košík lze obnovit."
+      ],
+      [
+        "Ruční schválení",
+        "Tato rekonstrukce ukazuje výběr košíku čekajícího na schválení. Schválení platí pro první zprávu. Poté otevřeme uloženou konverzaci."
+      ],
+      [
+        "Přehled obnovení",
+        "Karty rozlišují potvrzené doručení, schvalování, plánovaná odeslání, historii a chyby doručení. U každé pokladny vidíme nejnovější cyklus. Dřívější cykly si uchovávají košík, stav i konverzaci."
+      ],
+      [
+        "Konverzace ve WhatsAppu",
+        "Záznam ukazuje košík, zprávu ve WhatsAppu a odpověď zákazníka. Asistent může odpovědět podle položek a navrhnout vhodnou nabídku."
+      ],
+      [
+        "Převzetí konverzace",
+        "Po odpovědi zákazníka může obchodník převzít konverzaci a odpovědět ve stejném chatu, dokud je okno pro odpověď otevřené. Poté může vrátit konverzaci asistentovi."
+      ],
+      [
+        "Odkaz k pokladně",
+        "Odkaz v uložené zprávě ve WhatsAppu otevře ve WooCommerce potvrzení košíku."
+      ],
+      [
+        "Potvrzení obnovení",
+        "Zákazník potvrdí, zda chce nahradit současný košík uloženými položkami."
+      ],
+      [
+        "Obnovená pokladna",
+        "U pokladny se zobrazí stejné položky a množství. Případný platný kupon se zobrazí v přehledu."
+      ]
+    ]
+  },
+  "pl": {
+    "wordPressLanguage": "pl-PL",
+    "metadataLanguage": "pol",
+    "voice": "Zosia",
+    "replayLabel": "Odtworzenie · sklep testowy",
+    "restoreLabel": "Wróć do kasy",
+    "scenes": [
+      [
+        "Dostęp do odczytu",
+        "WooCommerce potwierdza, że Moda Interact ma dostęp do odczytu. Sprzedawca może sprawdzić połączenie przed skonfigurowaniem odzyskiwania."
+      ],
+      [
+        "Ustawienia odzyskiwania",
+        "Sprzedawca włącza pole zgody na WhatsApp i pozostawia automatyczne odzyskiwanie wyłączone, aby samodzielnie wybierać koszyki."
+      ],
+      [
+        "Pierwotny koszyk",
+        "To koszyk demonstracyjny. Pole zgody jest początkowo odznaczone. Po wyrażeniu zgody porzucony koszyk może kwalifikować się do odzyskania."
+      ],
+      [
+        "Ręczne zatwierdzanie",
+        "Na tym odtworzeniu sprzedawca wybiera koszyk oczekujący na zatwierdzenie. Zatwierdzenie dotyczy pierwszej wiadomości. Następnie otwieramy zapisaną rozmowę."
+      ],
+      [
+        "Lista odzyskiwania",
+        "Karty pokazują potwierdzone dostarczenia, zatwierdzenia, oczekujące wysyłki, historię i błędy dostarczenia. Każdy zakup pokazuje najnowszy cykl. Wcześniejsze cykle zachowują własny koszyk, status i rozmowę."
+      ],
+      [
+        "Rozmowa na WhatsAppie",
+        "Widzimy koszyk, wiadomość na WhatsAppie i odpowiedź klienta. Asystent może odpowiedzieć na podstawie produktów i zaproponować odpowiednią ofertę."
+      ],
+      [
+        "Przejmowanie rozmowy",
+        "Po odpowiedzi klienta sprzedawca może przejąć rozmowę i odpisać w tym samym wątku, dopóki okno odpowiedzi jest otwarte. Później może przywrócić asystenta."
+      ],
+      [
+        "Link do kasy",
+        "Link z zapisanej wiadomości otwiera potwierdzenie koszyka w WooCommerce."
+      ],
+      [
+        "Potwierdzenie przywrócenia",
+        "Klient potwierdza, czy zapisane produkty mają zastąpić bieżący koszyk."
+      ],
+      [
+        "Przywrócony koszyk",
+        "Przy kasie znów widać te same produkty i ilości. Jeśli zastosowano ważny kupon, pojawi się on w podsumowaniu."
+      ]
+    ]
+  },
+  "tr": {
+    "wordPressLanguage": "tr-TR",
+    "metadataLanguage": "tur",
+    "voice": "Yelda",
+    "replayLabel": "Canlandırma · test mağazası",
+    "restoreLabel": "Ödemeye dön",
+    "scenes": [
+      [
+        "Okuma erişimi",
+        "WooCommerce, Moda Interact için okuma erişiminin verildiğini gösterir. Mağaza, kurtarma ayarlarına geçmeden önce bağlantıyı kontrol edebilir."
+      ],
+      [
+        "Kurtarma ayarları",
+        "Mağaza WhatsApp izin kutusunu açar ve hangi sepetleri takip edeceğini seçmek için otomatik kurtarmayı kapalı bırakır."
+      ],
+      [
+        "İlk sepet",
+        "Bu, demo sepetidir. İzin kutusu başlangıçta boş görünür. Müşteri izin verip ödemeyi tamamlamadan ayrılırsa sepet kurtarmaya uygun olabilir."
+      ],
+      [
+        "Manuel onay",
+        "Bu canlandırmada mağaza onay bekleyen bir sepeti seçer. Onay ilk mesaja izin verir. Ardından sepetin kayıtlı görüşmesini açarız."
+      ],
+      [
+        "Kurtarma görünümü",
+        "Sekmeler onaylanan teslimatları, bekleyen onayları, planlanan gönderimleri, geçmişi ve teslimat hatalarını gösterir. Her ödeme için son döngü görünür. Önceki döngüler kendi sepetini, durumunu ve görüşmesini saklar."
+      ],
+      [
+        "WhatsApp görüşmesi",
+        "Kayıtta sepet, WhatsApp mesajı ve müşterinin cevabı görülür. Asistan sepeti dikkate alarak cevap verebilir ve uygun bir teklif önerebilir."
+      ],
+      [
+        "Görüşmeyi devralma",
+        "Müşteri yanıt verdikten sonra mağaza görüşmeyi devralabilir ve yanıt penceresi açıkken aynı WhatsApp sohbetinden yazabilir. Daha sonra kontrolü asistana geri verebilir."
+      ],
+      [
+        "Ödeme bağlantısı",
+        "Kayıtlı WhatsApp mesajındaki bağlantı, WooCommerce sepet onayını açar."
+      ],
+      [
+        "Geri yükleme onayı",
+        "Müşteri, mevcut sepeti kayıtlı ürünlerle değiştirmek isteyip istemediğini onaylar."
+      ],
+      [
+        "Geri yüklenen ödeme",
+        "Aynı ürünler ve adetler ödeme ekranında yeniden görünür. Geçerli bir kupon uygulanırsa özette yer alır."
+      ]
+    ]
+  },
+  "th": {
+    "wordPressLanguage": "th",
+    "metadataLanguage": "tha",
+    "voice": "Kanya",
+    "replayLabel": "การจำลองขั้นตอน · ร้านทดสอบ",
+    "restoreLabel": "กลับไปชำระเงิน",
+    "scenes": [
+      [
+        "สิทธิ์ในการอ่าน",
+        "WooCommerce แสดงว่า Moda Interact ได้รับสิทธิ์ในการอ่านแล้ว ร้านค้าตรวจสอบการเชื่อมต่อได้ก่อนตั้งค่าการกู้คืนตะกร้า"
+      ],
+      [
+        "ตั้งค่าการกู้คืน",
+        "ร้านค้าเปิดช่องขอความยินยอมสำหรับ WhatsApp และปิดการกู้คืนอัตโนมัติไว้ เพื่อเลือกตะกร้าที่ต้องการติดตามเอง"
+      ],
+      [
+        "ตะกร้าเดิม",
+        "นี่คือตะกร้าสาธิต ช่องความยินยอมจะยังไม่ถูกเลือกในตอนแรก หากลูกค้ายินยอมแล้วออกจากหน้าชำระเงิน ตะกร้าอาจเข้าสู่กระบวนการกู้คืน"
+      ],
+      [
+        "อนุมัติด้วยตนเอง",
+        "การจำลองนี้แสดงวิธีเลือกตะกร้าที่รอการอนุมัติ การอนุมัติใช้กับข้อความแรกเท่านั้น จากนั้นเราจะเปิดการสนทนาที่บันทึกไว้"
+      ],
+      [
+        "ภาพรวมการกู้คืน",
+        "แท็บต่าง ๆ แสดงข้อความที่ส่งถึงแล้ว รายการรออนุมัติ รายการรอส่ง ประวัติ และการส่งไม่สำเร็จ แต่ละการชำระเงินแสดงรอบล่าสุด ส่วนรอบก่อนหน้าจะเก็บตะกร้า สถานะ และการสนทนาแยกกัน"
+      ],
+      [
+        "การสนทนาใน WhatsApp",
+        "บันทึกนี้แสดงตะกร้า ข้อความ WhatsApp และคำตอบของลูกค้า ผู้ช่วยสามารถตอบตามรายการสินค้าและแนะนำข้อเสนอที่ใช้ได้"
+      ],
+      [
+        "ให้ร้านค้ารับช่วงต่อ",
+        "เมื่อลูกค้าตอบ ร้านค้าสามารถรับช่วงต่อและตอบในแชตเดิมได้ภายในช่วงเวลาที่อนุญาต หลังจากนั้นสามารถคืนการควบคุมให้ผู้ช่วย"
+      ],
+      [
+        "ลิงก์กลับไปชำระเงิน",
+        "ลิงก์ในข้อความ WhatsApp ที่บันทึกไว้จะเปิดหน้ายืนยันตะกร้าของ WooCommerce"
+      ],
+      [
+        "ยืนยันการกู้คืน",
+        "ลูกค้าเลือกได้ว่าจะใช้สินค้าที่บันทึกไว้แทนตะกร้าปัจจุบันหรือไม่"
+      ],
+      [
+        "ตะกร้าที่กู้คืนแล้ว",
+        "หน้าชำระเงินแสดงสินค้าและจำนวนเดิม หากมีคูปองที่ใช้ได้ ส่วนลดจะแสดงในสรุป"
+      ]
+    ]
+  },
+  "ja": {
+    "wordPressLanguage": "ja-JP",
+    "metadataLanguage": "jpn",
+    "voice": "Kyoko",
+    "replayLabel": "再現画面・テストストア",
+    "restoreLabel": "購入手続きに戻る",
+    "scenes": [
+      [
+        "読み取りアクセス",
+        "WooCommerceで、Moda Interactに読み取りアクセスが許可されていることを確認できます。ショップは接続を確認してから、カート回収を設定します。"
+      ],
+      [
+        "回収の設定",
+        "ショップはWhatsAppの同意チェックボックスを表示します。自動回収をオフにしておけば、どのカートを対象にするか自分で選べます。"
+      ],
+      [
+        "もとのカート",
+        "こちらはデモ用のカートです。同意欄は最初は未選択です。同意したお客様が購入を途中でやめると、回収の対象になる場合があります。"
+      ],
+      [
+        "手動承認",
+        "この再現画面では、承認待ちのカートを選びます。承認は最初のメッセージにだけ適用されます。その後、保存済みの会話を開きます。"
+      ],
+      [
+        "回収の一覧",
+        "タブで配信確認済み、承認待ち、送信待ち、履歴、配信失敗を確認できます。各購入手続きには最新サイクルが表示され、過去のサイクルではそれぞれのカート、状態、会話を確認できます。"
+      ],
+      [
+        "WhatsAppの会話",
+        "記録にはカートの内容、WhatsAppメッセージ、お客様の返信が残ります。アシスタントは商品に基づいて回答し、利用できるオファーを案内できます。"
+      ],
+      [
+        "担当者への引き継ぎ",
+        "お客様が返信した後、ショップの担当者は会話を引き継ぎ、返信可能な時間内に同じチャットで対応できます。対応後はアシスタントに戻せます。"
+      ],
+      [
+        "購入手続きのリンク",
+        "保存済みのWhatsAppメッセージにあるリンクから、WooCommerceのカート確認画面を開きます。"
+      ],
+      [
+        "カート復元の確認",
+        "お客様は、現在のカートを保存済みの商品で置き換えるかどうかを確認します。"
+      ],
+      [
+        "復元した購入手続き",
+        "同じ商品と数量が購入手続き画面に表示されます。有効なクーポンがある場合は、注文概要に反映されます。"
+      ]
+    ]
+  },
+  "ko": {
+    "wordPressLanguage": "ko-KR",
+    "metadataLanguage": "kor",
+    "voice": "Yuna",
+    "replayLabel": "재현 화면 · 테스트 스토어",
+    "restoreLabel": "결제로 돌아가기",
+    "scenes": [
+      [
+        "읽기 권한",
+        "WooCommerce에서 Moda Interact의 읽기 권한을 확인할 수 있습니다. 판매자는 복구를 설정하기 전에 연결 상태를 확인합니다."
+      ],
+      [
+        "복구 설정",
+        "판매자는 WhatsApp 동의 확인란을 켜고 자동 복구를 끕니다. 이렇게 하면 어떤 장바구니에 연락할지 직접 선택할 수 있습니다."
+      ],
+      [
+        "기존 장바구니",
+        "이것은 데모용 장바구니입니다. 동의 확인란은 처음에 선택되어 있지 않습니다. 고객이 동의하고 결제를 중단하면 복구 대상이 될 수 있습니다."
+      ],
+      [
+        "수동 승인",
+        "이 재현 화면에서는 승인 대기 중인 장바구니를 선택합니다. 승인은 첫 메시지에만 적용됩니다. 이어서 이미 저장된 대화를 엽니다."
+      ],
+      [
+        "복구 현황",
+        "탭에서 배달 확인, 승인 대기, 발송 대기, 결제 내역, 배달 실패를 확인할 수 있습니다. 결제마다 가장 최근 주기가 표시되며 이전 주기에는 장바구니, 상태, 대화가 따로 남습니다."
+      ],
+      [
+        "WhatsApp 대화",
+        "기록에서 장바구니, WhatsApp 메시지, 고객의 답장을 확인합니다. 어시스턴트는 상품을 바탕으로 답하거나 적용 가능한 혜택을 제안할 수 있습니다."
+      ],
+      [
+        "판매자의 대화 인계",
+        "고객이 답장하면 판매자가 대화를 맡을 수 있습니다. 답장 가능 시간이 열려 있는 동안 같은 채팅에서 답하고, 완료 후 다시 어시스턴트에 맡길 수 있습니다."
+      ],
+      [
+        "결제로 돌아가는 링크",
+        "저장된 WhatsApp 메시지의 링크는 WooCommerce 장바구니 확인 화면을 엽니다."
+      ],
+      [
+        "복원 확인",
+        "고객은 현재 장바구니를 저장된 상품으로 바꿀지 확인합니다."
+      ],
+      [
+        "복원된 결제",
+        "결제 화면에 동일한 상품과 수량이 표시됩니다. 적용 가능한 쿠폰이 있으면 요약에 표시됩니다."
+      ]
+    ]
+  },
+  "zh-Hans": {
+    "wordPressLanguage": "zh-CN",
+    "metadataLanguage": "zho",
+    "voice": "Tingting",
+    "replayLabel": "流程演示 · 测试店铺",
+    "restoreLabel": "返回结账",
+    "scenes": [
+      [
+        "读取权限",
+        "WooCommerce 显示 Moda Interact 已获得读取权限。商家可以先检查连接，再设置购物车挽回。"
+      ],
+      [
+        "挽回设置",
+        "商家启用 WhatsApp 同意复选框，并关闭自动挽回，以便自行选择要联系的顾客。"
+      ],
+      [
+        "原购物车",
+        "这是演示购物车。同意复选框默认不勾选。顾客同意接收消息后，如果中途离开结账页面，购物车可能符合挽回条件。"
+      ],
+      [
+        "手动审批",
+        "这里演示如何选择待审批的购物车。审批仅授权发送第一条消息。接下来，我们打开已经保存的对话。"
+      ],
+      [
+        "挽回列表",
+        "标签页分别显示已确认送达、待审批、待发送、结账历史和送达失败。每次结账显示最新周期，早期周期各自保留购物车、状态和对话。"
+      ],
+      [
+        "WhatsApp 对话",
+        "记录中保留购物车、WhatsApp 消息和顾客的回复。助手可以根据商品回答问题，并推荐适用的优惠。"
+      ],
+      [
+        "商家接管对话",
+        "顾客回复后，商家可以接管对话，在回复窗口开放时直接在原聊天中回复。处理完毕后，可以将对话交还给助手。"
+      ],
+      [
+        "返回结账的链接",
+        "保存的 WhatsApp 消息中有一个链接，可打开 WooCommerce 购物车确认页面。"
+      ],
+      [
+        "确认恢复购物车",
+        "顾客可以确认是否用保存的商品替换当前购物车。"
+      ],
+      [
+        "恢复后的结账",
+        "结账页面显示相同的商品和数量。如果有可用的优惠券，优惠会显示在订单摘要中。"
+      ]
+    ]
+  },
+  "zh-Hant": {
+    "wordPressLanguage": "zh-TW",
+    "metadataLanguage": "zho",
+    "voice": "Meijia",
+    "replayLabel": "流程示範 · 測試商店",
+    "restoreLabel": "返回結帳",
+    "scenes": [
+      [
+        "讀取權限",
+        "WooCommerce 顯示 Moda Interact 已取得讀取權限。商家可以先檢查連線，再設定購物車挽回。"
+      ],
+      [
+        "挽回設定",
+        "商家啟用 WhatsApp 同意勾選框，並關閉自動挽回，以便自行選擇要聯絡的顧客。"
+      ],
+      [
+        "原購物車",
+        "這是示範用的購物車。同意勾選框預設未勾選。顧客同意接收訊息後，如果中途離開結帳頁面，購物車可能符合挽回條件。"
+      ],
+      [
+        "手動核准",
+        "這裡示範如何選取待核准的購物車。核准只授權傳送第一則訊息。接著，我們開啟已儲存的對話。"
+      ],
+      [
+        "挽回清單",
+        "分頁會顯示已確認送達、待核准、待傳送、結帳歷史和送達失敗。每次結帳顯示最新週期，先前的週期各自保留購物車、狀態與對話。"
+      ],
+      [
+        "WhatsApp 對話",
+        "紀錄保留購物車、WhatsApp 訊息，以及顧客的回覆。助理可以依照商品回答問題，並推薦適用的優惠。"
+      ],
+      [
+        "商家接手對話",
+        "顧客回覆後，商家可以接手，在回覆時段內於同一個聊天室回覆。處理完畢後，可以將對話交還給助理。"
+      ],
+      [
+        "返回結帳的連結",
+        "已儲存的 WhatsApp 訊息中有一個連結，可以開啟 WooCommerce 的購物車確認頁面。"
+      ],
+      [
+        "確認還原購物車",
+        "顧客可以確認是否要用儲存的商品取代目前的購物車。"
+      ],
+      [
+        "還原後的結帳",
+        "結帳頁面會顯示相同的商品與數量。如果有可用的優惠券，折扣會出現在訂單摘要。"
+      ]
+    ]
+  },
+  "pt-BR": {
+    "wordPressLanguage": "pt-BR",
+    "metadataLanguage": "por",
+    "voice": "Luciana",
+    "replayLabel": "Reconstituição · loja de teste",
+    "restoreLabel": "Voltar ao checkout",
+    "scenes": [
+      [
+        "Acesso de leitura",
+        "O WooCommerce confirma a autorização de leitura da Moda Interact. O lojista pode verificar a conexão antes de configurar a recuperação de carrinhos."
+      ],
+      [
+        "Configurações de recuperação",
+        "O lojista ativa a caixa de consentimento para WhatsApp e deixa a recuperação automática desligada para escolher quais carrinhos receberão o primeiro contato."
+      ],
+      [
+        "Carrinho original",
+        "Este é o carrinho de demonstração. A caixa de consentimento começa desmarcada. Se o cliente aceitar e sair sem concluir a compra, o carrinho pode ser recuperado."
+      ],
+      [
+        "Aprovação manual",
+        "Nesta reconstituição, o lojista seleciona um carrinho que aguarda aprovação. A aprovação autoriza a primeira mensagem. Em seguida, abrimos a conversa que já está salva."
+      ],
+      [
+        "Visão das recuperações",
+        "As abas mostram entregas confirmadas, aprovações, envios pendentes, histórico e falhas de entrega. Cada checkout exibe seu ciclo mais recente. Os ciclos anteriores guardam seus próprios carrinhos, status e conversas."
+      ],
+      [
+        "Conversa no WhatsApp",
+        "O registro mostra o carrinho, a mensagem no WhatsApp e a resposta do cliente. O assistente pode responder com base nos produtos e sugerir uma oferta válida."
+      ],
+      [
+        "Controle humano",
+        "Depois que o cliente responde, o lojista pode assumir o controle e responder na mesma conversa enquanto a janela de resposta estiver aberta. Depois, pode devolver o controle ao assistente."
+      ],
+      [
+        "Link para o checkout",
+        "O link da mensagem salva no WhatsApp abre a confirmação do carrinho no WooCommerce."
+      ],
+      [
+        "Confirmação da restauração",
+        "O cliente confirma se deseja substituir o carrinho atual pelos itens salvos."
+      ],
+      [
+        "Checkout restaurado",
+        "Os mesmos produtos e quantidades voltam a aparecer no checkout. Se houver um cupom aplicável, ele aparece no resumo."
+      ]
+    ]
+  }
+}
